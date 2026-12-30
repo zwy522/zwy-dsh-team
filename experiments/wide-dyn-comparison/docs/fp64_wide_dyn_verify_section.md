@@ -253,8 +253,8 @@ checked are printed in the log.
   (Δ0=64, s=16, global) on the adversarial cases accepted every case (with
   K-block-B=1 fallback where needed), final `bound ≥ actual`, final passes =
   union of kept pairs and level pass sums correct.
-* **Adaptive CSV audit — final 18:36 regenerated tables** (`docs/fp64_results/round2_adaptive*.csv`,
-  module hash `c7bd7742`; last block of the log, **10 PASS / 0 FAIL**):
+* **Adaptive CSV audit — final 18:36 regenerated tables** (`docs/fp64_results/round2_adaptive*.csv` 18:37 regeneration,
+  module hash `2f826979`; last block of the log, **10 PASS / 0 FAIL**):
   main CSV 1,090 rows / 855 accepted is consistent (U_sound True, including all
   14 `kblock_fallback` rows now with `bound_sound=True`, cap_bad=0, accepted ⇒
   over_tol=bound_over=0 and max ratios ≤1); outputs CSV 17,440 rows = Σ n_out
@@ -278,7 +278,9 @@ checked are printed in the log.
   the same call is accepted with err/tol=0.00504, bound/tol=0.03125. Root cause
   and repro were sent to the Lead/adaptive; the fix keys the cache by
   `case['uid']` and calls `clear_cache()` per seed. The old seeds table is
-  superseded; the regenerated table is the audited one above. (b) **Outputs
+  superseded; the 18:36 and 18:37 regenerated tables were both audited (10 PASS /
+  0 FAIL each; the 18:37 regeneration reflects a further candidate-list edit, same
+  row counts and same corrected seed totals). (b) **Outputs
   completeness**: `run_study` appended the 14 adversarial `kblock_fallback` rows
   to the main table but not their 224 per-output rows (17,216 vs 17,440) and
   left their `bound_sound` blank; the regenerated outputs CSV is complete and
@@ -320,8 +322,9 @@ checked are printed in the log.
 * hw-model: T_lb/U_pair/window arithmetic verified as above; the full hw log and
   area/bandwidth/width-model claims were not independently re-derived.
 * Adaptive: the module was edited repeatedly during verification (hashes
-  `7530f6e2` → `5d761f7b` → `50d4e959` → `c7bd7742`); every adaptive result in
-  this section is for the final audited hash `c7bd7742` (log prints it). Main,
+  `7530f6e2` → `5d761f7b` → `50d4e959` → `c7bd7742` → `2f826979`); every adaptive
+  result in this section is for the final audited hash `2f826979` (log prints
+  it); the 18:37 tables and the 10 PASS audit were re-run against that hash. Main,
   coarse, adversarial, seed tables were checked for internal consistency on all
   rows and spot-recomputed on samples; hybrid selectors were sampled (7/68 main,
   7/100 seeds), not exhaustively re-planned. The adaptive seeds table was
@@ -363,7 +366,7 @@ checked are printed in the log.
 | Adversarial matrices (18 cases) | PASS (exact recompute, sound, s(Δ)/Δ=1/B=1 exact, designed baseline failures) |
 | hw-model T_lb bracket / U_pair / W_acc=160 | PASS (extra checks; see log) |
 | Adaptive pruned grouping + coarse-to-fine (module functions) | PASS (extra checks at final hash; 40 configs, 23,159 pairs, 640 outputs, 14 adversarial coarse-to-fine) |
-| Adaptive main/coarse/adversarial/seed CSVs (18:36 regenerated, hash c7bd7742) | PASS (10 audit checks; 0 false-safe; seeds 900 rows/857 accepted, 0 bound_sound False; samples recomputed with fresh cache) |
+| Adaptive main/coarse/adversarial/seed CSVs (18:37 regenerated, hash 2f826979) | PASS (10 audit checks; 0 false-safe; seeds 900 rows/857 accepted, 0 bound_sound False; samples recomputed with fresh cache) |
 | Adaptive seeds cache bug / outputs completeness (18:29 snapshot) | **FAIL in old snapshot; FIXED and re-audited PASS** (see §4; superseded 18:36 tables) |
 
 Verifier final counters (from `docs/fp64_results/round2_verify.log`):
