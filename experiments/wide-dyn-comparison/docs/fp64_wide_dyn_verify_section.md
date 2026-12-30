@@ -208,7 +208,7 @@ and spans. Adversarial matrices, seeds and K values are generated independently.
 
 * The committed `docs/fp64_results/round2_sweep.csv`, `round2_outputs.csv`,
   `round2_sweep.log` and the `_extended` trio are **byte-identical** to a clean
-  rerun of the current simulator (hash `081690d0…`).
+  rerun of the current simulator (hash `9892fdda…`, git HEAD `ab593ae`).
 * Every sweep-CSV row's aggregates (over_tol, bound_over, max ratios, pairs,
   groups/spans, cap_bad, cost, passes) and every outputs-CSV row's
   pairs/err_tol/bound_tol/cap_ok equal the independent recomputation; using the
@@ -370,7 +370,7 @@ checked are printed in the log.
 | Adaptive seeds cache bug / outputs completeness (18:29 snapshot) | **FAIL in old snapshot; FIXED and re-audited PASS** (see §4; superseded 18:36 tables) |
 
 Verifier final counters (from `docs/fp64_results/round2_verify.log`, 37.4 KB,
-written 18:43; simulator hash `081690d0`, git HEAD `feb2817`; run 4m54s):
+written 18:43; simulator hash `9892fdda`, git HEAD `ab593ae`; run 4m54s):
 
 ```
 === round-2 verification summary: 87 PASS / 1 FAIL ===
