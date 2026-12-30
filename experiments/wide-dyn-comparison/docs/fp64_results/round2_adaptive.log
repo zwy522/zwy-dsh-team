@@ -1,0 +1,978 @@
+round-2 adaptive refinement study: M=N=4 K=128 seed=20261230
+cost = sum over executed passes of s/16 (discarded probes and rejected refinement levels are counted); tol = gamma_K sum|a b|
+bound (Lead form) = sum_kept(lost + 2u ab) + sum_tail U + 2u|AB| + 2u sum_kept lost + subnormal; U_elem = sum_k 2^(eA_k+eB_k+2)
+
+== self check: full-pair reconstruction vs round2 run_grouping
+  self-check PASS (10 cases x 2 variants x 2 deltas x 2 s)
+
+== A. adaptive-s baseline escalation (s=16 probe, headroom estimate)
+  normal         adaptive_s       baseline_adaptive_s var=       D=     s=17 cap=19 pass=    2 cost=    2.06 acc=True  err/tol=   0.0047 bnd/tol=    0.228 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16, 17]
+  normal         adaptive_s       baseline_adaptive_s var=       D=     s=17 cap=24 pass=    2 cost=    2.06 acc=True  err/tol=   0.0047 bnd/tol=    0.228 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16, 17]
+  normal         adaptive_s       baseline_adaptive_s var=       D=     s=17 cap=40 pass=    2 cost=    2.06 acc=True  err/tol=   0.0047 bnd/tol=    0.228 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16, 17]
+  normal         adaptive_s       baseline_adaptive_s var=       D=     s=17 cap=49 pass=    2 cost=    2.06 acc=True  err/tol=   0.0047 bnd/tol=    0.228 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16, 17]
+  wide60         adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  wide60         adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=24 pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  wide60         adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  wide60         adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=49 pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  wide1000       adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=False err/tol= 1.42e+73 bnd/tol= 1.72e+75 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  wide1000       adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=24 pass=    1 cost=    1.00 acc=False err/tol= 1.42e+73 bnd/tol= 1.72e+75 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  wide1000       adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=False err/tol= 1.42e+73 bnd/tol= 1.72e+75 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  wide1000       adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=49 pass=    1 cost=    1.00 acc=False err/tol= 1.42e+73 bnd/tol= 1.72e+75 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  cancel         adaptive_s       baseline_adaptive_s var=       D=     s=17 cap=19 pass=    2 cost=    2.06 acc=True  err/tol=    0.346 bnd/tol=    0.362 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16, 17]
+  cancel         adaptive_s       baseline_adaptive_s var=       D=     s=17 cap=24 pass=    2 cost=    2.06 acc=True  err/tol=    0.346 bnd/tol=    0.362 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16, 17]
+  cancel         adaptive_s       baseline_adaptive_s var=       D=     s=17 cap=40 pass=    2 cost=    2.06 acc=True  err/tol=    0.346 bnd/tol=    0.362 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16, 17]
+  cancel         adaptive_s       baseline_adaptive_s var=       D=     s=17 cap=49 pass=    2 cost=    2.06 acc=True  err/tol=    0.346 bnd/tol=    0.362 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16, 17]
+  hpc_lognormal  adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=False err/tol= 2.45e+22 bnd/tol= 5.16e+24 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  hpc_lognormal  adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=24 pass=    1 cost=    1.00 acc=False err/tol= 2.45e+22 bnd/tol= 5.16e+24 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  hpc_lognormal  adaptive_s       baseline_adaptive_s var=       D=     s=40 cap=40 pass=    2 cost=    3.50 acc=True  err/tol=   0.0039 bnd/tol=   0.0441 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16, 40]
+  hpc_lognormal  adaptive_s       baseline_adaptive_s var=       D=     s=40 cap=49 pass=    2 cost=    3.50 acc=True  err/tol=   0.0039 bnd/tol=   0.0441 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16, 40]
+  illcond        adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=False err/tol=   4e+146 bnd/tol=2.56e+148 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  illcond        adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=24 pass=    1 cost=    1.00 acc=False err/tol=   4e+146 bnd/tol=2.56e+148 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  illcond        adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=False err/tol=   4e+146 bnd/tol=2.56e+148 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  illcond        adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=49 pass=    1 cost=    1.00 acc=False err/tol=   4e+146 bnd/tol=2.56e+148 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  wide60_rm      adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0705 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  wide60_rm      adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=24 pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0705 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  wide60_rm      adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0705 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  wide60_rm      adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=49 pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0705 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  wide1000_rm    adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=False err/tol= 2.04e+63 bnd/tol=  2.8e+65 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  wide1000_rm    adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=24 pass=    1 cost=    1.00 acc=False err/tol= 2.04e+63 bnd/tol=  2.8e+65 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  wide1000_rm    adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=False err/tol= 2.04e+63 bnd/tol=  2.8e+65 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  wide1000_rm    adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=49 pass=    1 cost=    1.00 acc=False err/tol= 2.04e+63 bnd/tol=  2.8e+65 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  hpc_rm         adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=False err/tol= 1.02e+15 bnd/tol= 4.47e+17 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  hpc_rm         adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=24 pass=    1 cost=    1.00 acc=False err/tol= 1.02e+15 bnd/tol= 4.47e+17 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  hpc_rm         adaptive_s       baseline_adaptive_s var=       D=     s=33 cap=40 pass=    2 cost=    3.06 acc=True  err/tol=  0.00614 bnd/tol=   0.0994 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16, 33]
+  hpc_rm         adaptive_s       baseline_adaptive_s var=       D=     s=33 cap=49 pass=    2 cost=    3.06 acc=True  err/tol=  0.00614 bnd/tol=   0.0994 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16, 33]
+  illcond_rm     adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=False err/tol=6.49e+146 bnd/tol=4.15e+148 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  illcond_rm     adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=24 pass=    1 cost=    1.00 acc=False err/tol=6.49e+146 bnd/tol=4.15e+148 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  illcond_rm     adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=False err/tol=6.49e+146 bnd/tol=4.15e+148 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+  illcond_rm     adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=49 pass=    1 cost=    1.00 acc=False err/tol=6.49e+146 bnd/tol=4.15e+148 avgkeep=0.0/0.0 Uok=True sound=True  exec_s=[16]
+
+== B. pruned grouping: Delta in {16,8,4}, s=16 and s(Delta) lossless
+  normal         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    8 cost=    8.00 acc=True  err/tol=    0.309 bnd/tol=    0.983 avgkeep=7.06/9.0 Uok=True sound=True
+  wide60         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/125.75 Uok=True sound=True
+  cancel         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   38 cost=   38.00 acc=True  err/tol=   0.0985 bnd/tol=     0.91 avgkeep=9.69/51.31 Uok=True sound=True
+  illcond        pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=   0.0629 bnd/tol=   0.0907 avgkeep=1.5/126.06 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   38 cost=   38.00 acc=True  err/tol=     0.17 bnd/tol=    0.484 avgkeep=7.38/50.12 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  16 s=19 cap=   pass=    8 cost=    9.50 acc=True  err/tol=    0.309 bnd/tol=    0.981 avgkeep=7.06/9.0 Uok=True sound=True
+  wide60         pruned_grouping  group_global_pruned var=global D=  16 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  16 s=19 cap=   pass=   20 cost=   23.75 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/125.75 Uok=True sound=True
+  cancel         pruned_grouping  group_global_pruned var=global D=  16 s=19 cap=   pass=    2 cost=    2.38 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  16 s=19 cap=   pass=   38 cost=   45.12 acc=True  err/tol=   0.0985 bnd/tol=     0.91 avgkeep=9.69/51.31 Uok=True sound=True
+  illcond        pruned_grouping  group_global_pruned var=global D=  16 s=19 cap=   pass=    2 cost=    2.38 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_global_pruned var=global D=  16 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  16 s=19 cap=   pass=   20 cost=   23.75 acc=True  err/tol=   0.0126 bnd/tol=   0.0667 avgkeep=1.5/126.06 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  16 s=19 cap=   pass=   38 cost=   45.12 acc=True  err/tol=    0.184 bnd/tol=    0.484 avgkeep=7.38/50.12 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_global_pruned var=global D=  16 s=19 cap=   pass=    2 cost=    2.38 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=   8 s=16 cap=   pass=   26 cost=   26.00 acc=True  err/tol=     0.34 bnd/tol=     0.96 avgkeep=21.88/29.75 Uok=True sound=True
+  wide60         pruned_grouping  group_global_pruned var=global D=   8 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=   8 s=16 cap=   pass=   22 cost=   22.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/127.5 Uok=True sound=True
+  cancel         pruned_grouping  group_global_pruned var=global D=   8 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=   8 s=16 cap=   pass=   88 cost=   88.00 acc=True  err/tol=   0.0878 bnd/tol=    0.961 avgkeep=13.06/91.69 Uok=True sound=True
+  illcond        pruned_grouping  group_global_pruned var=global D=   8 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_global_pruned var=global D=   8 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/4.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=   8 s=16 cap=   pass=   23 cost=   23.00 acc=True  err/tol=   0.0126 bnd/tol=   0.0667 avgkeep=1.5/127.44 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=   8 s=16 cap=   pass=   84 cost=   84.00 acc=True  err/tol=    0.191 bnd/tol=    0.962 avgkeep=9.5/90.06 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_global_pruned var=global D=   8 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=   8 s=17 cap=   pass=   26 cost=   27.62 acc=True  err/tol=     0.34 bnd/tol=     0.96 avgkeep=21.88/29.75 Uok=True sound=True
+  wide60         pruned_grouping  group_global_pruned var=global D=   8 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=   8 s=17 cap=   pass=   22 cost=   23.38 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/127.5 Uok=True sound=True
+  cancel         pruned_grouping  group_global_pruned var=global D=   8 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=   8 s=17 cap=   pass=   88 cost=   93.50 acc=True  err/tol=   0.0878 bnd/tol=    0.961 avgkeep=13.06/91.69 Uok=True sound=True
+  illcond        pruned_grouping  group_global_pruned var=global D=   8 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_global_pruned var=global D=   8 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/4.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=   8 s=17 cap=   pass=   23 cost=   24.44 acc=True  err/tol=   0.0126 bnd/tol=   0.0667 avgkeep=1.5/127.44 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=   8 s=17 cap=   pass=   84 cost=   89.25 acc=True  err/tol=    0.191 bnd/tol=    0.962 avgkeep=9.5/90.06 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_global_pruned var=global D=   8 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=   4 s=16 cap=   pass=   92 cost=   92.00 acc=True  err/tol=    0.377 bnd/tol=    0.975 avgkeep=56.75/75.88 Uok=True sound=True
+  wide60         pruned_grouping  group_global_pruned var=global D=   4 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=   4 s=16 cap=   pass=   24 cost=   24.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/127.75 Uok=True sound=True
+  cancel         pruned_grouping  group_global_pruned var=global D=   4 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=   4 s=16 cap=   pass=  167 cost=  167.00 acc=True  err/tol=   0.0878 bnd/tol=     0.97 avgkeep=14.19/117.0 Uok=True sound=True
+  illcond        pruned_grouping  group_global_pruned var=global D=   4 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_global_pruned var=global D=   4 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/4.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=   4 s=16 cap=   pass=   24 cost=   24.00 acc=True  err/tol=   0.0126 bnd/tol=   0.0667 avgkeep=1.5/127.94 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=   4 s=16 cap=   pass=  134 cost=  134.00 acc=True  err/tol=    0.191 bnd/tol=    0.978 avgkeep=10.94/116.38 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_global_pruned var=global D=   4 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    8 cost=    8.00 acc=True  err/tol=    0.257 bnd/tol=    0.748 avgkeep=7.0/9.0 Uok=True sound=True
+  wide60         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   19 cost=   19.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/124.69 Uok=True sound=True
+  cancel         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   26 cost=   26.00 acc=True  err/tol=   0.0964 bnd/tol=    0.819 avgkeep=8.56/49.62 Uok=True sound=True
+  illcond        pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=    0.843 bnd/tol=    0.878 avgkeep=1.5/124.12 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=    0.479 bnd/tol=     0.64 avgkeep=6.5/46.12 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=19 cap=   pass=    8 cost=    9.50 acc=True  err/tol=    0.257 bnd/tol=    0.746 avgkeep=7.0/9.0 Uok=True sound=True
+  wide60         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  16 s=19 cap=   pass=   19 cost=   22.56 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/124.69 Uok=True sound=True
+  cancel         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=19 cap=   pass=    2 cost=    2.38 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  16 s=19 cap=   pass=   26 cost=   30.88 acc=True  err/tol=   0.0964 bnd/tol=    0.819 avgkeep=8.56/49.62 Uok=True sound=True
+  illcond        pruned_grouping  group_sorted_pruned var=sorted D=  16 s=19 cap=   pass=    2 cost=    2.38 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_sorted_pruned var=sorted D=  16 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  16 s=19 cap=   pass=   20 cost=   23.75 acc=True  err/tol=   0.0126 bnd/tol=   0.0667 avgkeep=1.5/124.12 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=19 cap=   pass=   20 cost=   23.75 acc=True  err/tol=    0.191 bnd/tol=    0.572 avgkeep=6.5/46.12 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_sorted_pruned var=sorted D=  16 s=19 cap=   pass=    2 cost=    2.38 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=   8 s=16 cap=   pass=   25 cost=   25.00 acc=True  err/tol=    0.298 bnd/tol=    0.981 avgkeep=21.44/29.06 Uok=True sound=True
+  wide60         pruned_grouping  group_sorted_pruned var=sorted D=   8 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=   8 s=16 cap=   pass=   19 cost=   19.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/127.19 Uok=True sound=True
+  cancel         pruned_grouping  group_sorted_pruned var=sorted D=   8 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=   8 s=16 cap=   pass=   67 cost=   67.00 acc=True  err/tol=   0.0878 bnd/tol=    0.961 avgkeep=12.62/90.69 Uok=True sound=True
+  illcond        pruned_grouping  group_sorted_pruned var=sorted D=   8 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_sorted_pruned var=sorted D=   8 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/4.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=   8 s=16 cap=   pass=   24 cost=   24.00 acc=True  err/tol=   0.0126 bnd/tol=   0.0667 avgkeep=1.5/127.0 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=   8 s=16 cap=   pass=   57 cost=   57.00 acc=True  err/tol=    0.294 bnd/tol=    0.962 avgkeep=9.25/88.19 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_sorted_pruned var=sorted D=   8 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=   8 s=17 cap=   pass=   25 cost=   26.56 acc=True  err/tol=    0.298 bnd/tol=    0.981 avgkeep=21.44/29.06 Uok=True sound=True
+  wide60         pruned_grouping  group_sorted_pruned var=sorted D=   8 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=   8 s=17 cap=   pass=   19 cost=   20.19 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/127.19 Uok=True sound=True
+  cancel         pruned_grouping  group_sorted_pruned var=sorted D=   8 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=   8 s=17 cap=   pass=   67 cost=   71.19 acc=True  err/tol=   0.0878 bnd/tol=    0.961 avgkeep=12.62/90.69 Uok=True sound=True
+  illcond        pruned_grouping  group_sorted_pruned var=sorted D=   8 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_sorted_pruned var=sorted D=   8 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/4.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=   8 s=17 cap=   pass=   24 cost=   25.50 acc=True  err/tol=   0.0126 bnd/tol=   0.0667 avgkeep=1.5/127.0 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=   8 s=17 cap=   pass=   57 cost=   60.56 acc=True  err/tol=    0.294 bnd/tol=    0.962 avgkeep=9.25/88.19 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_sorted_pruned var=sorted D=   8 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=   4 s=16 cap=   pass=   91 cost=   91.00 acc=True  err/tol=    0.377 bnd/tol=    0.993 avgkeep=56.44/74.94 Uok=True sound=True
+  wide60         pruned_grouping  group_sorted_pruned var=sorted D=   4 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=   4 s=16 cap=   pass=   24 cost=   24.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/127.75 Uok=True sound=True
+  cancel         pruned_grouping  group_sorted_pruned var=sorted D=   4 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=   4 s=16 cap=   pass=  134 cost=  134.00 acc=True  err/tol=    0.105 bnd/tol=     0.97 avgkeep=14.06/115.25 Uok=True sound=True
+  illcond        pruned_grouping  group_sorted_pruned var=sorted D=   4 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_sorted_pruned var=sorted D=   4 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/4.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=   4 s=16 cap=   pass=   21 cost=   21.00 acc=True  err/tol=   0.0126 bnd/tol=   0.0667 avgkeep=1.5/127.75 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=   4 s=16 cap=   pass=  113 cost=  113.00 acc=True  err/tol=    0.191 bnd/tol=    0.913 avgkeep=10.69/114.19 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_sorted_pruned var=sorted D=   4 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    8 cost=    8.00 acc=True  err/tol=   0.0047 bnd/tol=    0.149 avgkeep=8.0/9.0 Uok=True sound=True
+  wide60         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=    0.052 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/125.75 Uok=True sound=True
+  cancel         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   38 cost=   38.00 acc=True  err/tol=    0.122 bnd/tol=    0.677 avgkeep=10.62/51.31 Uok=True sound=True
+  illcond        pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0681 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=   0.0629 bnd/tol=   0.0907 avgkeep=1.5/126.06 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   38 cost=   38.00 acc=True  err/tol=    0.118 bnd/tol=    0.356 avgkeep=7.5/50.12 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    8 cost=    8.00 acc=True  err/tol=   0.0159 bnd/tol=    0.149 avgkeep=7.69/9.0 Uok=True sound=True
+  wide60         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   22 cost=   22.00 acc=True  err/tol=  0.00757 bnd/tol=   0.0635 avgkeep=1.69/125.75 Uok=True sound=True
+  cancel         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   39 cost=   39.00 acc=True  err/tol=   0.0196 bnd/tol=    0.115 avgkeep=10.69/51.31 Uok=True sound=True
+  illcond        pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=   0.0629 bnd/tol=   0.0907 avgkeep=1.5/126.06 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   38 cost=   38.00 acc=True  err/tol=    0.118 bnd/tol=    0.166 avgkeep=7.75/50.12 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    8 cost=    8.00 acc=True  err/tol=   0.0047 bnd/tol=    0.149 avgkeep=8.0/9.0 Uok=True sound=True
+  wide60         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=    0.052 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   19 cost=   19.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/124.69 Uok=True sound=True
+  cancel         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   26 cost=   26.00 acc=True  err/tol=   0.0586 bnd/tol=    0.965 avgkeep=9.62/49.62 Uok=True sound=True
+  illcond        pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0681 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=    0.843 bnd/tol=    0.878 avgkeep=1.5/124.12 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   23 cost=   23.00 acc=True  err/tol=    0.479 bnd/tol=    0.857 avgkeep=7.06/46.12 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    8 cost=    8.00 acc=True  err/tol=   0.0314 bnd/tol=    0.149 avgkeep=7.56/9.0 Uok=True sound=True
+  wide60         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   21 cost=   21.00 acc=True  err/tol=  0.00757 bnd/tol=   0.0635 avgkeep=1.69/124.69 Uok=True sound=True
+  cancel         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   27 cost=   27.00 acc=True  err/tol=   0.0156 bnd/tol=    0.124 avgkeep=9.25/49.62 Uok=True sound=True
+  illcond        pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=    0.843 bnd/tol=    0.878 avgkeep=1.5/124.12 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   21 cost=   21.00 acc=True  err/tol=    0.444 bnd/tol=    0.548 avgkeep=7.06/46.12 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+
+== coarse candidate sweep: Delta 128/96/64/48/32/24/16, s=16..36, global + sorted (pruned, Uelem, order U, prefix)
+  normal         pruned_grouping  group_global_pruned var=global D= 128 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=   0.0047 bnd/tol=    0.244 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D= 128 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=   0.0047 bnd/tol=   0.0428 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D= 128 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol=   0.0047 bnd/tol=   0.0321 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D= 128 s=20 cap=   pass=    1 cost=    1.25 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D= 128 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D= 128 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D= 128 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D= 128 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=   0.0324 bnd/tol=    0.549 avgkeep=1.0/4.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D= 128 s=36 cap=   pass=    1 cost=    2.25 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D= 128 s=36 cap=   pass=    4 cost=    9.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.19/55.56 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D= 128 s=36 cap=   pass=    3 cost=    6.75 acc=True  err/tol=   0.0039 bnd/tol=   0.0382 avgkeep=1.12/4.0 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D= 128 s=36 cap=   pass=    1 cost=    2.25 acc=True  err/tol=   0.0237 bnd/tol=    0.101 avgkeep=1.0/4.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  96 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=   0.0047 bnd/tol=    0.244 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  96 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=   0.0047 bnd/tol=   0.0428 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  96 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol=   0.0047 bnd/tol=   0.0321 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  96 s=20 cap=   pass=    1 cost=    1.25 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  96 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  96 s=24 cap=   pass=    5 cost=    7.50 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/77.62 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  96 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  96 s=28 cap=   pass=    5 cost=    8.75 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/77.62 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  96 s=28 cap=   pass=    3 cost=    5.25 acc=True  err/tol=   0.0671 bnd/tol=     0.64 avgkeep=1.81/4.25 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    5 cost=   10.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/77.62 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    3 cost=    6.00 acc=True  err/tol=   0.0671 bnd/tol=     0.64 avgkeep=1.81/4.25 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    5 cost=   10.00 acc=True  err/tol=     0.15 bnd/tol=    0.185 avgkeep=1.25/77.0 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    3 cost=    6.00 acc=True  err/tol=  0.00614 bnd/tol=    0.079 avgkeep=1.88/4.5 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  96 s=36 cap=   pass=    1 cost=    2.25 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  96 s=36 cap=   pass=    5 cost=   11.25 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/77.62 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  96 s=36 cap=   pass=    3 cost=    6.75 acc=True  err/tol=   0.0671 bnd/tol=     0.64 avgkeep=1.81/4.25 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  96 s=36 cap=   pass=    5 cost=   11.25 acc=True  err/tol=  0.00634 bnd/tol=   0.0439 avgkeep=1.25/77.0 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  96 s=36 cap=   pass=    3 cost=    6.75 acc=True  err/tol=  0.00614 bnd/tol=   0.0357 avgkeep=1.88/4.5 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  64 s=16 cap=   pass=    9 cost=    9.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/100.81 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=   0.0047 bnd/tol=    0.244 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    9 cost=    9.56 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/100.81 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    6 cost=    6.38 acc=True  err/tol=   0.0276 bnd/tol=    0.157 avgkeep=3.44/9.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  64 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=   0.0047 bnd/tol=   0.0428 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  64 s=18 cap=   pass=    9 cost=   10.12 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/100.81 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  64 s=18 cap=   pass=    6 cost=    6.75 acc=True  err/tol=   0.0276 bnd/tol=    0.157 avgkeep=3.44/9.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  64 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol=   0.0047 bnd/tol=   0.0321 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  64 s=19 cap=   pass=    9 cost=   10.69 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/100.81 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  64 s=19 cap=   pass=    6 cost=    7.12 acc=True  err/tol=   0.0276 bnd/tol=    0.157 avgkeep=3.44/9.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  64 s=20 cap=   pass=    1 cost=    1.25 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  64 s=20 cap=   pass=    9 cost=   11.25 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/100.81 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  64 s=20 cap=   pass=    6 cost=    7.50 acc=True  err/tol=   0.0276 bnd/tol=    0.157 avgkeep=3.44/9.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  64 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  64 s=24 cap=   pass=    9 cost=   13.50 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/100.81 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  64 s=24 cap=   pass=    6 cost=    9.00 acc=True  err/tol=   0.0276 bnd/tol=    0.157 avgkeep=3.44/9.0 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  64 s=24 cap=   pass=    4 cost=    6.00 acc=True  err/tol=     0.28 bnd/tol=    0.312 avgkeep=2.56/8.88 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  64 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  64 s=28 cap=   pass=    9 cost=   15.75 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/100.81 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  64 s=28 cap=   pass=    6 cost=   10.50 acc=True  err/tol=   0.0276 bnd/tol=    0.157 avgkeep=3.44/9.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  64 s=28 cap=   pass=    8 cost=   14.00 acc=True  err/tol=  0.00634 bnd/tol=   0.0439 avgkeep=1.38/100.5 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  64 s=28 cap=   pass=    4 cost=    7.00 acc=True  err/tol=   0.0334 bnd/tol=    0.119 avgkeep=2.56/8.88 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  64 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  64 s=32 cap=   pass=    9 cost=   18.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/100.81 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  64 s=32 cap=   pass=    6 cost=   12.00 acc=True  err/tol=   0.0276 bnd/tol=    0.157 avgkeep=3.44/9.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  64 s=32 cap=   pass=    8 cost=   16.00 acc=True  err/tol=  0.00634 bnd/tol=   0.0439 avgkeep=1.38/100.5 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  64 s=32 cap=   pass=    4 cost=    8.00 acc=True  err/tol=   0.0334 bnd/tol=    0.119 avgkeep=2.56/8.88 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  48 s=16 cap=   pass=   15 cost=   15.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/112.12 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  48 s=16 cap=   pass=    8 cost=    8.00 acc=True  err/tol=   0.0985 bnd/tol=     0.64 avgkeep=3.81/13.38 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  48 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=   0.0047 bnd/tol=    0.244 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  48 s=17 cap=   pass=   15 cost=   15.94 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/112.12 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  48 s=17 cap=   pass=    8 cost=    8.50 acc=True  err/tol=   0.0985 bnd/tol=     0.64 avgkeep=3.81/13.38 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  48 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=   0.0047 bnd/tol=   0.0428 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  48 s=18 cap=   pass=   15 cost=   16.88 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/112.12 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  48 s=18 cap=   pass=    8 cost=    9.00 acc=True  err/tol=   0.0985 bnd/tol=     0.64 avgkeep=3.81/13.38 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  48 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol=   0.0047 bnd/tol=   0.0321 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  48 s=19 cap=   pass=   15 cost=   17.81 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/112.12 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  48 s=19 cap=   pass=    8 cost=    9.50 acc=True  err/tol=   0.0985 bnd/tol=     0.64 avgkeep=3.81/13.38 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  48 s=20 cap=   pass=    1 cost=    1.25 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  48 s=20 cap=   pass=   15 cost=   18.75 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/112.12 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  48 s=20 cap=   pass=    8 cost=   10.00 acc=True  err/tol=   0.0985 bnd/tol=     0.64 avgkeep=3.81/13.38 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  48 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  48 s=24 cap=   pass=   15 cost=   22.50 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/112.12 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  48 s=24 cap=   pass=    8 cost=   12.00 acc=True  err/tol=   0.0985 bnd/tol=     0.64 avgkeep=3.81/13.38 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  48 s=24 cap=   pass=   11 cost=   16.50 acc=True  err/tol=    0.307 bnd/tol=    0.343 avgkeep=1.38/111.31 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  48 s=24 cap=   pass=    8 cost=   12.00 acc=True  err/tol=   0.0574 bnd/tol=     0.21 avgkeep=3.75/13.56 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  48 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  48 s=28 cap=   pass=   15 cost=   26.25 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/112.12 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  48 s=28 cap=   pass=    8 cost=   14.00 acc=True  err/tol=   0.0985 bnd/tol=     0.64 avgkeep=3.81/13.38 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  48 s=28 cap=   pass=   11 cost=   19.25 acc=True  err/tol=  0.00634 bnd/tol=   0.0439 avgkeep=1.38/111.31 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  48 s=28 cap=   pass=    8 cost=   14.00 acc=True  err/tol=   0.0574 bnd/tol=     0.21 avgkeep=3.75/13.56 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  48 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  48 s=32 cap=   pass=   15 cost=   30.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/112.12 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  48 s=32 cap=   pass=    8 cost=   16.00 acc=True  err/tol=   0.0985 bnd/tol=     0.64 avgkeep=3.81/13.38 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  48 s=32 cap=   pass=   11 cost=   22.00 acc=True  err/tol=  0.00634 bnd/tol=   0.0439 avgkeep=1.38/111.31 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  48 s=32 cap=   pass=    8 cost=   16.00 acc=True  err/tol=   0.0574 bnd/tol=     0.21 avgkeep=3.75/13.56 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  32 s=16 cap=   pass=   17 cost=   17.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/120.5 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  32 s=16 cap=   pass=   15 cost=   15.00 acc=True  err/tol=    0.165 bnd/tol=    0.818 avgkeep=5.69/21.38 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=    3 cost=    3.19 acc=True  err/tol=   0.0047 bnd/tol=    0.122 avgkeep=3.0/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=   17 cost=   18.06 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/120.5 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=   15 cost=   15.94 acc=True  err/tol=    0.165 bnd/tol=    0.818 avgkeep=5.69/21.38 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  32 s=18 cap=   pass=    3 cost=    3.38 acc=True  err/tol=   0.0047 bnd/tol=   0.0353 avgkeep=3.0/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  32 s=18 cap=   pass=   17 cost=   19.12 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/120.5 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  32 s=18 cap=   pass=   15 cost=   16.88 acc=True  err/tol=    0.165 bnd/tol=    0.818 avgkeep=5.69/21.38 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  32 s=19 cap=   pass=    3 cost=    3.56 acc=True  err/tol=   0.0047 bnd/tol=   0.0316 avgkeep=3.0/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  32 s=19 cap=   pass=   17 cost=   20.19 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/120.5 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  32 s=19 cap=   pass=   15 cost=   17.81 acc=True  err/tol=    0.165 bnd/tol=    0.818 avgkeep=5.69/21.38 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  32 s=19 cap=   pass=   15 cost=   17.81 acc=True  err/tol=    0.123 bnd/tol=    0.152 avgkeep=1.5/120.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  24 s=16 cap=   pass=    4 cost=    4.00 acc=True  err/tol=    0.105 bnd/tol=    0.727 avgkeep=3.44/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  24 s=16 cap=   pass=   18 cost=   18.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/123.94 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  24 s=16 cap=   pass=   22 cost=   22.00 acc=True  err/tol=   0.0865 bnd/tol=     0.83 avgkeep=7.19/31.69 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  24 s=17 cap=   pass=    4 cost=    4.25 acc=True  err/tol=    0.105 bnd/tol=    0.531 avgkeep=3.44/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  24 s=17 cap=   pass=   18 cost=   19.12 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/123.94 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  24 s=17 cap=   pass=   22 cost=   23.38 acc=True  err/tol=   0.0865 bnd/tol=     0.83 avgkeep=7.19/31.69 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  24 s=18 cap=   pass=    4 cost=    4.50 acc=True  err/tol=    0.105 bnd/tol=    0.531 avgkeep=3.44/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  24 s=18 cap=   pass=   18 cost=   20.25 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/123.94 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  24 s=18 cap=   pass=   22 cost=   24.75 acc=True  err/tol=   0.0865 bnd/tol=     0.83 avgkeep=7.19/31.69 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  24 s=18 cap=   pass=   17 cost=   19.12 acc=True  err/tol=    0.761 bnd/tol=    0.791 avgkeep=1.44/123.56 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  24 s=18 cap=   pass=   20 cost=   22.50 acc=True  err/tol=    0.286 bnd/tol=    0.861 avgkeep=5.69/30.88 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  24 s=19 cap=   pass=    4 cost=    4.75 acc=True  err/tol=    0.105 bnd/tol=     0.53 avgkeep=3.44/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  24 s=19 cap=   pass=   18 cost=   21.38 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/123.94 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  24 s=19 cap=   pass=   22 cost=   26.12 acc=True  err/tol=   0.0865 bnd/tol=     0.83 avgkeep=7.19/31.69 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  24 s=19 cap=   pass=   17 cost=   20.19 acc=True  err/tol=    0.032 bnd/tol=   0.0667 avgkeep=1.44/123.56 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  24 s=19 cap=   pass=   20 cost=   23.75 acc=True  err/tol=   0.0798 bnd/tol=     0.86 avgkeep=5.69/30.88 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    8 cost=    8.00 acc=True  err/tol=    0.309 bnd/tol=    0.983 avgkeep=7.06/9.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/125.75 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   38 cost=   38.00 acc=True  err/tol=   0.0985 bnd/tol=     0.91 avgkeep=9.69/51.31 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=   0.0629 bnd/tol=   0.0907 avgkeep=1.5/126.06 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   38 cost=   38.00 acc=True  err/tol=     0.17 bnd/tol=    0.484 avgkeep=7.38/50.12 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  16 s=17 cap=   pass=    8 cost=    8.50 acc=True  err/tol=    0.309 bnd/tol=    0.981 avgkeep=7.06/9.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  16 s=17 cap=   pass=   20 cost=   21.25 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/125.75 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  16 s=17 cap=   pass=   38 cost=   40.38 acc=True  err/tol=   0.0985 bnd/tol=     0.91 avgkeep=9.69/51.31 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  16 s=17 cap=   pass=   20 cost=   21.25 acc=True  err/tol=   0.0126 bnd/tol=   0.0667 avgkeep=1.5/126.06 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  16 s=17 cap=   pass=   38 cost=   40.38 acc=True  err/tol=    0.184 bnd/tol=    0.484 avgkeep=7.38/50.12 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  16 s=19 cap=   pass=    8 cost=    9.50 acc=True  err/tol=    0.309 bnd/tol=    0.981 avgkeep=7.06/9.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  16 s=19 cap=   pass=   20 cost=   23.75 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/125.75 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  16 s=19 cap=   pass=   38 cost=   45.12 acc=True  err/tol=   0.0985 bnd/tol=     0.91 avgkeep=9.69/51.31 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  16 s=19 cap=   pass=   20 cost=   23.75 acc=True  err/tol=   0.0126 bnd/tol=   0.0667 avgkeep=1.5/126.06 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  16 s=19 cap=   pass=   38 cost=   45.12 acc=True  err/tol=    0.184 bnd/tol=    0.484 avgkeep=7.38/50.12 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D= 128 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=   0.0047 bnd/tol=    0.244 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D= 128 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=   0.0047 bnd/tol=   0.0428 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D= 128 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol=   0.0047 bnd/tol=   0.0321 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D= 128 s=20 cap=   pass=    1 cost=    1.25 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D= 128 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D= 128 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D= 128 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D= 128 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=  0.00622 bnd/tol=    0.663 avgkeep=1.0/2.94 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D= 128 s=36 cap=   pass=    1 cost=    2.25 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D= 128 s=36 cap=   pass=    4 cost=    9.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.19/53.38 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D= 128 s=36 cap=   pass=    2 cost=    4.50 acc=True  err/tol=   0.0039 bnd/tol=   0.0313 avgkeep=1.06/2.88 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D= 128 s=36 cap=   pass=    1 cost=    2.25 acc=True  err/tol=  0.00614 bnd/tol=   0.0313 avgkeep=1.0/2.94 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=   0.0047 bnd/tol=    0.244 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=   0.0047 bnd/tol=   0.0428 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol=   0.0047 bnd/tol=   0.0321 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=20 cap=   pass=    1 cost=    1.25 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  96 s=28 cap=   pass=    4 cost=    7.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.25/73.12 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  96 s=28 cap=   pass=    3 cost=    5.25 acc=True  err/tol=    0.108 bnd/tol=    0.474 avgkeep=1.31/4.25 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  96 s=32 cap=   pass=    4 cost=    8.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.25/73.12 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  96 s=32 cap=   pass=    3 cost=    6.00 acc=True  err/tol=    0.108 bnd/tol=    0.474 avgkeep=1.31/4.25 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=32 cap=   pass=    2 cost=    4.00 acc=True  err/tol=   0.0324 bnd/tol=    0.371 avgkeep=1.06/4.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=36 cap=   pass=    1 cost=    2.25 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  96 s=36 cap=   pass=    4 cost=    9.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.25/73.12 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  96 s=36 cap=   pass=    3 cost=    6.75 acc=True  err/tol=    0.108 bnd/tol=    0.474 avgkeep=1.31/4.25 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=36 cap=   pass=    2 cost=    4.50 acc=True  err/tol=   0.0237 bnd/tol=    0.101 avgkeep=1.06/4.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=   0.0047 bnd/tol=    0.244 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  64 s=17 cap=   pass=    8 cost=    8.50 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/96.19 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  64 s=17 cap=   pass=    4 cost=    4.25 acc=True  err/tol=   0.0615 bnd/tol=    0.281 avgkeep=2.38/7.31 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  64 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=   0.0047 bnd/tol=   0.0428 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  64 s=18 cap=   pass=    8 cost=    9.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/96.19 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  64 s=18 cap=   pass=    4 cost=    4.50 acc=True  err/tol=   0.0615 bnd/tol=    0.281 avgkeep=2.38/7.31 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  64 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol=   0.0047 bnd/tol=   0.0321 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  64 s=19 cap=   pass=    8 cost=    9.50 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/96.19 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  64 s=19 cap=   pass=    4 cost=    4.75 acc=True  err/tol=   0.0615 bnd/tol=    0.281 avgkeep=2.38/7.31 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  64 s=20 cap=   pass=    1 cost=    1.25 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  64 s=20 cap=   pass=    8 cost=   10.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/96.19 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  64 s=20 cap=   pass=    4 cost=    5.00 acc=True  err/tol=   0.0615 bnd/tol=    0.281 avgkeep=2.38/7.31 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  64 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  64 s=24 cap=   pass=    8 cost=   12.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/96.19 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  64 s=24 cap=   pass=    4 cost=    6.00 acc=True  err/tol=   0.0615 bnd/tol=    0.281 avgkeep=2.38/7.31 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  64 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  64 s=28 cap=   pass=    8 cost=   14.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/96.19 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  64 s=28 cap=   pass=    4 cost=    7.00 acc=True  err/tol=   0.0615 bnd/tol=    0.281 avgkeep=2.38/7.31 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  64 s=28 cap=   pass=    8 cost=   14.00 acc=True  err/tol=   0.0468 bnd/tol=   0.0805 avgkeep=1.38/97.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  64 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  64 s=32 cap=   pass=    8 cost=   16.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/96.19 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  64 s=32 cap=   pass=    4 cost=    8.00 acc=True  err/tol=   0.0615 bnd/tol=    0.281 avgkeep=2.38/7.31 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  64 s=32 cap=   pass=    8 cost=   16.00 acc=True  err/tol=  0.00634 bnd/tol=   0.0439 avgkeep=1.38/97.0 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  64 s=32 cap=   pass=    3 cost=    6.00 acc=True  err/tol=   0.0187 bnd/tol=   0.0729 avgkeep=1.88/6.88 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  48 s=16 cap=   pass=   12 cost=   12.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/106.62 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  48 s=16 cap=   pass=    6 cost=    6.00 acc=True  err/tol=    0.108 bnd/tol=    0.757 avgkeep=3.06/10.38 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  48 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=   0.0047 bnd/tol=    0.244 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  48 s=17 cap=   pass=   12 cost=   12.75 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/106.62 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  48 s=17 cap=   pass=    6 cost=    6.38 acc=True  err/tol=    0.108 bnd/tol=    0.757 avgkeep=3.06/10.38 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  48 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=   0.0047 bnd/tol=   0.0428 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  48 s=18 cap=   pass=   12 cost=   13.50 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/106.62 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  48 s=18 cap=   pass=    6 cost=    6.75 acc=True  err/tol=    0.108 bnd/tol=    0.757 avgkeep=3.06/10.38 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  48 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol=   0.0047 bnd/tol=   0.0321 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  48 s=19 cap=   pass=   12 cost=   14.25 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/106.62 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  48 s=19 cap=   pass=    6 cost=    7.12 acc=True  err/tol=    0.108 bnd/tol=    0.757 avgkeep=3.06/10.38 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  48 s=20 cap=   pass=    1 cost=    1.25 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  48 s=20 cap=   pass=   12 cost=   15.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/106.62 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  48 s=20 cap=   pass=    6 cost=    7.50 acc=True  err/tol=    0.108 bnd/tol=    0.757 avgkeep=3.06/10.38 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  48 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  48 s=24 cap=   pass=   12 cost=   18.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/106.62 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  48 s=24 cap=   pass=    6 cost=    9.00 acc=True  err/tol=    0.108 bnd/tol=    0.757 avgkeep=3.06/10.38 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  48 s=24 cap=   pass=    9 cost=   13.50 acc=True  err/tol=    0.307 bnd/tol=    0.343 avgkeep=1.38/106.25 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  48 s=24 cap=   pass=    5 cost=    7.50 acc=True  err/tol=    0.119 bnd/tol=    0.171 avgkeep=2.5/10.5 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  48 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  48 s=28 cap=   pass=   12 cost=   21.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/106.62 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  48 s=28 cap=   pass=    6 cost=   10.50 acc=True  err/tol=    0.108 bnd/tol=    0.757 avgkeep=3.06/10.38 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  48 s=28 cap=   pass=    9 cost=   15.75 acc=True  err/tol=  0.00634 bnd/tol=   0.0439 avgkeep=1.38/106.25 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  48 s=28 cap=   pass=    5 cost=    8.75 acc=True  err/tol=   0.0237 bnd/tol=    0.171 avgkeep=2.5/10.5 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  48 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  48 s=32 cap=   pass=   12 cost=   24.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/106.62 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  48 s=32 cap=   pass=    6 cost=   12.00 acc=True  err/tol=    0.108 bnd/tol=    0.757 avgkeep=3.06/10.38 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  48 s=32 cap=   pass=    9 cost=   18.00 acc=True  err/tol=  0.00634 bnd/tol=   0.0439 avgkeep=1.38/106.25 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  48 s=32 cap=   pass=    5 cost=   10.00 acc=True  err/tol=   0.0237 bnd/tol=    0.171 avgkeep=2.5/10.5 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  32 s=16 cap=   pass=   15 cost=   15.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/117.44 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  32 s=16 cap=   pass=   10 cost=   10.00 acc=True  err/tol=    0.211 bnd/tol=    0.876 avgkeep=5.0/19.62 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  32 s=17 cap=   pass=    3 cost=    3.19 acc=True  err/tol=   0.0047 bnd/tol=    0.122 avgkeep=3.0/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  32 s=17 cap=   pass=   15 cost=   15.94 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/117.44 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  32 s=17 cap=   pass=   10 cost=   10.62 acc=True  err/tol=    0.211 bnd/tol=    0.876 avgkeep=5.0/19.62 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  32 s=18 cap=   pass=    3 cost=    3.38 acc=True  err/tol=   0.0047 bnd/tol=   0.0353 avgkeep=3.0/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  32 s=18 cap=   pass=   15 cost=   16.88 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/117.44 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  32 s=18 cap=   pass=   10 cost=   11.25 acc=True  err/tol=    0.211 bnd/tol=    0.876 avgkeep=5.0/19.62 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  32 s=19 cap=   pass=    3 cost=    3.56 acc=True  err/tol=   0.0047 bnd/tol=   0.0316 avgkeep=3.0/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  32 s=19 cap=   pass=   15 cost=   17.81 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/117.44 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  32 s=19 cap=   pass=   10 cost=   11.88 acc=True  err/tol=    0.211 bnd/tol=    0.876 avgkeep=5.0/19.62 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  32 s=19 cap=   pass=   16 cost=   19.00 acc=True  err/tol=    0.784 bnd/tol=    0.828 avgkeep=1.5/117.44 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  24 s=16 cap=   pass=    4 cost=    4.00 acc=True  err/tol=    0.105 bnd/tol=    0.727 avgkeep=3.44/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  24 s=16 cap=   pass=   17 cost=   17.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/121.81 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  24 s=16 cap=   pass=   15 cost=   15.00 acc=True  err/tol=   0.0865 bnd/tol=    0.818 avgkeep=6.56/30.88 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  24 s=17 cap=   pass=    4 cost=    4.25 acc=True  err/tol=    0.105 bnd/tol=    0.529 avgkeep=3.44/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  24 s=17 cap=   pass=   17 cost=   18.06 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/121.81 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  24 s=17 cap=   pass=   15 cost=   15.94 acc=True  err/tol=   0.0865 bnd/tol=    0.818 avgkeep=6.56/30.88 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    4 cost=    4.50 acc=True  err/tol=    0.105 bnd/tol=    0.529 avgkeep=3.44/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=   17 cost=   19.12 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/121.81 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=   15 cost=   16.88 acc=True  err/tol=   0.0865 bnd/tol=    0.818 avgkeep=6.56/30.88 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=   19 cost=   21.38 acc=True  err/tol=    0.761 bnd/tol=    0.791 avgkeep=1.5/120.69 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=   12 cost=   13.50 acc=True  err/tol=     0.65 bnd/tol=    0.677 avgkeep=4.69/29.81 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  24 s=19 cap=   pass=    4 cost=    4.75 acc=True  err/tol=    0.105 bnd/tol=    0.529 avgkeep=3.44/4.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  24 s=19 cap=   pass=   17 cost=   20.19 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/121.81 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  24 s=19 cap=   pass=   15 cost=   17.81 acc=True  err/tol=   0.0865 bnd/tol=    0.818 avgkeep=6.56/30.88 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  24 s=19 cap=   pass=   19 cost=   22.56 acc=True  err/tol=    0.032 bnd/tol=   0.0667 avgkeep=1.5/120.69 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  24 s=19 cap=   pass=   12 cost=   14.25 acc=True  err/tol=    0.191 bnd/tol=    0.572 avgkeep=4.69/29.81 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    8 cost=    8.00 acc=True  err/tol=    0.257 bnd/tol=    0.748 avgkeep=7.0/9.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   19 cost=   19.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/124.69 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   26 cost=   26.00 acc=True  err/tol=   0.0964 bnd/tol=    0.819 avgkeep=8.56/49.62 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=    0.843 bnd/tol=    0.878 avgkeep=1.5/124.12 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=    0.479 bnd/tol=     0.64 avgkeep=6.5/46.12 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=17 cap=   pass=    8 cost=    8.50 acc=True  err/tol=    0.257 bnd/tol=    0.746 avgkeep=7.0/9.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  16 s=17 cap=   pass=   19 cost=   20.19 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/124.69 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  16 s=17 cap=   pass=   26 cost=   27.62 acc=True  err/tol=   0.0964 bnd/tol=    0.819 avgkeep=8.56/49.62 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  16 s=17 cap=   pass=   20 cost=   21.25 acc=True  err/tol=   0.0561 bnd/tol=   0.0894 avgkeep=1.5/124.12 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=17 cap=   pass=   20 cost=   21.25 acc=True  err/tol=    0.191 bnd/tol=    0.572 avgkeep=6.5/46.12 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=19 cap=   pass=    8 cost=    9.50 acc=True  err/tol=    0.257 bnd/tol=    0.746 avgkeep=7.0/9.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  16 s=19 cap=   pass=   19 cost=   22.56 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/124.69 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  16 s=19 cap=   pass=   26 cost=   30.88 acc=True  err/tol=   0.0964 bnd/tol=    0.819 avgkeep=8.56/49.62 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  16 s=19 cap=   pass=   20 cost=   23.75 acc=True  err/tol=   0.0126 bnd/tol=   0.0667 avgkeep=1.5/124.12 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=19 cap=   pass=   20 cost=   23.75 acc=True  err/tol=    0.191 bnd/tol=    0.572 avgkeep=6.5/46.12 Uok=True sound=True
+  (all rows incl. rejects are in round2_adaptive_coarse_sweep.csv)
+
+== robust candidates on all 10 cases: Delta=96 s=24/28/32; Delta=64 s=28; Delta=32 s=19; Delta=24 s=18; Delta=16 s=16/17
+  normal         pruned_grouping  group_global_pruned var=global D=  96 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide60         pruned_grouping  group_global_pruned var=global D=  96 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  96 s=24 cap=   pass=    5 cost=    7.50 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/77.62 Uok=True sound=True
+  cancel         pruned_grouping  group_global_pruned var=global D=  96 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  96 s=24 cap=   pass=    5 cost=    7.50 acc=False err/tol=     9.06 bnd/tol=  7.4e+13 avgkeep=2.31/4.25 Uok=True sound=True
+  illcond        pruned_grouping  group_global_pruned var=global D=  96 s=24 cap=   pass=    2 cost=    3.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_global_pruned var=global D=  96 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol= 0.000311 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  96 s=24 cap=   pass=  115 cost=  172.50 acc=False err/tol= 3.16e+07 bnd/tol= 3.16e+07 avgkeep=22.19/77.0 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  96 s=24 cap=   pass=    5 cost=    7.50 acc=False err/tol= 2.12e+04 bnd/tol=  2.8e+07 avgkeep=2.5/4.5 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_global_pruned var=global D=  96 s=24 cap=   pass=    2 cost=    3.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  96 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide60         pruned_grouping  group_global_pruned var=global D=  96 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  96 s=28 cap=   pass=    5 cost=    8.75 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/77.62 Uok=True sound=True
+  cancel         pruned_grouping  group_global_pruned var=global D=  96 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  96 s=28 cap=   pass=    3 cost=    5.25 acc=True  err/tol=   0.0671 bnd/tol=     0.64 avgkeep=1.81/4.25 Uok=True sound=True
+  illcond        pruned_grouping  group_global_pruned var=global D=  96 s=28 cap=   pass=    2 cost=    3.50 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_global_pruned var=global D=  96 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol= 0.000311 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  96 s=28 cap=   pass=   81 cost=  141.75 acc=False err/tol= 1.07e+03 bnd/tol= 1.07e+03 avgkeep=6.06/77.0 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  96 s=28 cap=   pass=    5 cost=    8.75 acc=False err/tol=      134 bnd/tol= 1.57e+03 avgkeep=2.25/4.5 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_global_pruned var=global D=  96 s=28 cap=   pass=    2 cost=    3.50 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide60         pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    5 cost=   10.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/77.62 Uok=True sound=True
+  cancel         pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    3 cost=    6.00 acc=True  err/tol=   0.0671 bnd/tol=     0.64 avgkeep=1.81/4.25 Uok=True sound=True
+  illcond        pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    2 cost=    4.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    5 cost=   10.00 acc=True  err/tol=     0.15 bnd/tol=    0.185 avgkeep=1.25/77.0 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    3 cost=    6.00 acc=True  err/tol=  0.00614 bnd/tol=    0.079 avgkeep=1.88/4.5 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    2 cost=    4.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide60         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  96 s=24 cap=   pass=   41 cost=   61.50 acc=False err/tol=        7 bnd/tol= 6.44e+10 avgkeep=4.44/73.12 Uok=True sound=True
+  cancel         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  96 s=24 cap=   pass=    6 cost=    9.00 acc=False err/tol= 1.23e+03 bnd/tol= 8.56e+13 avgkeep=2.69/4.25 Uok=True sound=True
+  illcond        pruned_grouping  group_sorted_pruned var=sorted D=  96 s=24 cap=   pass=    2 cost=    3.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_sorted_pruned var=sorted D=  96 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol= 0.000311 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  96 s=24 cap=   pass=  100 cost=  150.00 acc=False err/tol= 1.03e+13 bnd/tol= 1.03e+13 avgkeep=25.75/72.25 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=24 cap=   pass=    4 cost=    6.00 acc=False err/tol= 2.03e+06 bnd/tol= 1.39e+08 avgkeep=1.94/4.0 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_sorted_pruned var=sorted D=  96 s=24 cap=   pass=    2 cost=    3.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide60         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  96 s=28 cap=   pass=    4 cost=    7.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.25/73.12 Uok=True sound=True
+  cancel         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  96 s=28 cap=   pass=    3 cost=    5.25 acc=True  err/tol=    0.108 bnd/tol=    0.474 avgkeep=1.31/4.25 Uok=True sound=True
+  illcond        pruned_grouping  group_sorted_pruned var=sorted D=  96 s=28 cap=   pass=    2 cost=    3.50 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_sorted_pruned var=sorted D=  96 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol= 0.000311 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  96 s=28 cap=   pass=   95 cost=  166.25 acc=False err/tol= 6.22e+08 bnd/tol= 6.22e+08 avgkeep=14.25/72.25 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=28 cap=   pass=    4 cost=    7.00 acc=False err/tol=     69.3 bnd/tol= 4.76e+03 avgkeep=1.38/4.0 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_sorted_pruned var=sorted D=  96 s=28 cap=   pass=    2 cost=    3.50 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide60         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  96 s=32 cap=   pass=    4 cost=    8.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.25/73.12 Uok=True sound=True
+  cancel         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  96 s=32 cap=   pass=    3 cost=    6.00 acc=True  err/tol=    0.108 bnd/tol=    0.474 avgkeep=1.31/4.25 Uok=True sound=True
+  illcond        pruned_grouping  group_sorted_pruned var=sorted D=  96 s=32 cap=   pass=    2 cost=    4.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_sorted_pruned var=sorted D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  96 s=32 cap=   pass=   87 cost=  174.00 acc=False err/tol= 6.56e+04 bnd/tol= 6.56e+04 avgkeep=10.12/72.25 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  96 s=32 cap=   pass=    2 cost=    4.00 acc=True  err/tol=   0.0324 bnd/tol=    0.371 avgkeep=1.06/4.0 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_sorted_pruned var=sorted D=  96 s=32 cap=   pass=    2 cost=    4.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=   0.0047 bnd/tol=    0.244 avgkeep=1.0/1.0 Uok=True sound=True
+  wide60         pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    9 cost=    9.56 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/100.81 Uok=True sound=True
+  cancel         pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=    0.346 bnd/tol=    0.378 avgkeep=1.0/1.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    6 cost=    6.38 acc=True  err/tol=   0.0276 bnd/tol=    0.157 avgkeep=3.44/9.0 Uok=True sound=True
+  illcond        pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol= 0.000311 bnd/tol=   0.0382 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=  256 cost=  272.00 acc=False err/tol= 1.37e+09 bnd/tol= 1.37e+09 avgkeep=94.31/100.5 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=   11 cost=   11.69 acc=False err/tol= 7.01e+06 bnd/tol=  1.9e+07 avgkeep=5.75/8.88 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=   0.0047 bnd/tol=    0.244 avgkeep=1.0/1.0 Uok=True sound=True
+  wide60         pruned_grouping  group_sorted_pruned var=sorted D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  64 s=17 cap=   pass=    8 cost=    8.50 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/96.19 Uok=True sound=True
+  cancel         pruned_grouping  group_sorted_pruned var=sorted D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=    0.346 bnd/tol=    0.378 avgkeep=1.0/1.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  64 s=17 cap=   pass=    4 cost=    4.25 acc=True  err/tol=   0.0615 bnd/tol=    0.281 avgkeep=2.38/7.31 Uok=True sound=True
+  illcond        pruned_grouping  group_sorted_pruned var=sorted D=  64 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_sorted_pruned var=sorted D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol= 0.000311 bnd/tol=   0.0382 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  64 s=17 cap=   pass=  213 cost=  226.31 acc=False err/tol= 9.76e+10 bnd/tol= 9.76e+10 avgkeep=90.81/97.0 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  64 s=17 cap=   pass=    9 cost=    9.56 acc=False err/tol= 8.64e+11 bnd/tol= 3.35e+12 avgkeep=5.94/6.88 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_sorted_pruned var=sorted D=  64 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  64 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide60         pruned_grouping  group_global_pruned var=global D=  64 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  64 s=28 cap=   pass=    9 cost=   15.75 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/100.81 Uok=True sound=True
+  cancel         pruned_grouping  group_global_pruned var=global D=  64 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  64 s=28 cap=   pass=    6 cost=   10.50 acc=True  err/tol=   0.0276 bnd/tol=    0.157 avgkeep=3.44/9.0 Uok=True sound=True
+  illcond        pruned_grouping  group_global_pruned var=global D=  64 s=28 cap=   pass=    2 cost=    3.50 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_global_pruned var=global D=  64 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol= 0.000311 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  64 s=28 cap=   pass=    8 cost=   14.00 acc=True  err/tol=  0.00634 bnd/tol=   0.0439 avgkeep=1.38/100.5 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  64 s=28 cap=   pass=    4 cost=    7.00 acc=True  err/tol=   0.0334 bnd/tol=    0.119 avgkeep=2.56/8.88 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_global_pruned var=global D=  64 s=28 cap=   pass=    2 cost=    3.50 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  64 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol=   0.0047 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide60         pruned_grouping  group_sorted_pruned var=sorted D=  64 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  64 s=28 cap=   pass=    8 cost=   14.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/96.19 Uok=True sound=True
+  cancel         pruned_grouping  group_sorted_pruned var=sorted D=  64 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  64 s=28 cap=   pass=    4 cost=    7.00 acc=True  err/tol=   0.0615 bnd/tol=    0.281 avgkeep=2.38/7.31 Uok=True sound=True
+  illcond        pruned_grouping  group_sorted_pruned var=sorted D=  64 s=28 cap=   pass=    2 cost=    3.50 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_sorted_pruned var=sorted D=  64 s=28 cap=   pass=    1 cost=    1.75 acc=True  err/tol= 0.000311 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  64 s=28 cap=   pass=    8 cost=   14.00 acc=True  err/tol=   0.0468 bnd/tol=   0.0805 avgkeep=1.38/97.0 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  64 s=28 cap=   pass=    9 cost=   15.75 acc=False err/tol=    0.357 bnd/tol=     1.98 avgkeep=2.62/6.88 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_sorted_pruned var=sorted D=  64 s=28 cap=   pass=    2 cost=    3.50 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  48 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol=   0.0047 bnd/tol=   0.0313 avgkeep=1.0/1.0 Uok=True sound=True
+  wide60         pruned_grouping  group_global_pruned var=global D=  48 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/2.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  48 s=24 cap=   pass=   15 cost=   22.50 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/112.12 Uok=True sound=True
+  cancel         pruned_grouping  group_global_pruned var=global D=  48 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  48 s=24 cap=   pass=    8 cost=   12.00 acc=True  err/tol=   0.0985 bnd/tol=     0.64 avgkeep=3.81/13.38 Uok=True sound=True
+  illcond        pruned_grouping  group_global_pruned var=global D=  48 s=24 cap=   pass=    2 cost=    3.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_global_pruned var=global D=  48 s=24 cap=   pass=    1 cost=    1.50 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/2.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  48 s=24 cap=   pass=   11 cost=   16.50 acc=True  err/tol=    0.307 bnd/tol=    0.343 avgkeep=1.38/111.31 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  48 s=24 cap=   pass=    8 cost=   12.00 acc=True  err/tol=   0.0574 bnd/tol=     0.21 avgkeep=3.75/13.56 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_global_pruned var=global D=  48 s=24 cap=   pass=    2 cost=    3.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  32 s=19 cap=   pass=    3 cost=    3.56 acc=True  err/tol=   0.0047 bnd/tol=   0.0316 avgkeep=3.0/4.0 Uok=True sound=True
+  wide60         pruned_grouping  group_global_pruned var=global D=  32 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/2.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  32 s=19 cap=   pass=   17 cost=   20.19 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/120.5 Uok=True sound=True
+  cancel         pruned_grouping  group_global_pruned var=global D=  32 s=19 cap=   pass=    2 cost=    2.38 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  32 s=19 cap=   pass=   15 cost=   17.81 acc=True  err/tol=    0.165 bnd/tol=    0.818 avgkeep=5.69/21.38 Uok=True sound=True
+  illcond        pruned_grouping  group_global_pruned var=global D=  32 s=19 cap=   pass=    2 cost=    2.38 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_global_pruned var=global D=  32 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/2.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  32 s=19 cap=   pass=   15 cost=   17.81 acc=True  err/tol=    0.123 bnd/tol=    0.152 avgkeep=1.5/120.0 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  32 s=19 cap=   pass=   23 cost=   27.31 acc=False err/tol=     2.82 bnd/tol=     2.85 avgkeep=4.88/20.62 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_global_pruned var=global D=  32 s=19 cap=   pass=    2 cost=    2.38 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  32 s=19 cap=   pass=    3 cost=    3.56 acc=True  err/tol=   0.0047 bnd/tol=   0.0316 avgkeep=3.0/4.0 Uok=True sound=True
+  wide60         pruned_grouping  group_sorted_pruned var=sorted D=  32 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/2.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  32 s=19 cap=   pass=   15 cost=   17.81 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/117.44 Uok=True sound=True
+  cancel         pruned_grouping  group_sorted_pruned var=sorted D=  32 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  32 s=19 cap=   pass=   10 cost=   11.88 acc=True  err/tol=    0.211 bnd/tol=    0.876 avgkeep=5.0/19.62 Uok=True sound=True
+  illcond        pruned_grouping  group_sorted_pruned var=sorted D=  32 s=19 cap=   pass=    2 cost=    2.38 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_sorted_pruned var=sorted D=  32 s=19 cap=   pass=    1 cost=    1.19 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/2.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  32 s=19 cap=   pass=   16 cost=   19.00 acc=True  err/tol=    0.784 bnd/tol=    0.828 avgkeep=1.5/117.44 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  32 s=19 cap=   pass=   17 cost=   20.19 acc=False err/tol=     2.82 bnd/tol=     2.85 avgkeep=4.44/18.56 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_sorted_pruned var=sorted D=  32 s=19 cap=   pass=    2 cost=    2.38 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  24 s=18 cap=   pass=    4 cost=    4.50 acc=True  err/tol=    0.105 bnd/tol=    0.531 avgkeep=3.44/4.0 Uok=True sound=True
+  wide60         pruned_grouping  group_global_pruned var=global D=  24 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/2.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  24 s=18 cap=   pass=   18 cost=   20.25 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/123.94 Uok=True sound=True
+  cancel         pruned_grouping  group_global_pruned var=global D=  24 s=18 cap=   pass=    2 cost=    2.25 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  24 s=18 cap=   pass=   22 cost=   24.75 acc=True  err/tol=   0.0865 bnd/tol=     0.83 avgkeep=7.19/31.69 Uok=True sound=True
+  illcond        pruned_grouping  group_global_pruned var=global D=  24 s=18 cap=   pass=    2 cost=    2.25 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_global_pruned var=global D=  24 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/2.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  24 s=18 cap=   pass=   17 cost=   19.12 acc=True  err/tol=    0.761 bnd/tol=    0.791 avgkeep=1.44/123.56 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  24 s=18 cap=   pass=   20 cost=   22.50 acc=True  err/tol=    0.286 bnd/tol=    0.861 avgkeep=5.69/30.88 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_global_pruned var=global D=  24 s=18 cap=   pass=    2 cost=    2.25 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    4 cost=    4.50 acc=True  err/tol=    0.105 bnd/tol=    0.529 avgkeep=3.44/4.0 Uok=True sound=True
+  wide60         pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/2.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=   17 cost=   19.12 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/121.81 Uok=True sound=True
+  cancel         pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=   0.0204 bnd/tol=   0.0516 avgkeep=1.0/1.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=   15 cost=   16.88 acc=True  err/tol=   0.0865 bnd/tol=    0.818 avgkeep=6.56/30.88 Uok=True sound=True
+  illcond        pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    2 cost=    2.25 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/2.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=   19 cost=   21.38 acc=True  err/tol=    0.761 bnd/tol=    0.791 avgkeep=1.5/120.69 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=   12 cost=   13.50 acc=True  err/tol=     0.65 bnd/tol=    0.677 avgkeep=4.69/29.81 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    2 cost=    2.25 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    8 cost=    8.00 acc=True  err/tol=    0.309 bnd/tol=    0.983 avgkeep=7.06/9.0 Uok=True sound=True
+  wide60         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/125.75 Uok=True sound=True
+  cancel         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   38 cost=   38.00 acc=True  err/tol=   0.0985 bnd/tol=     0.91 avgkeep=9.69/51.31 Uok=True sound=True
+  illcond        pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=   0.0629 bnd/tol=   0.0907 avgkeep=1.5/126.06 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   38 cost=   38.00 acc=True  err/tol=     0.17 bnd/tol=    0.484 avgkeep=7.38/50.12 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    8 cost=    8.00 acc=True  err/tol=    0.257 bnd/tol=    0.748 avgkeep=7.0/9.0 Uok=True sound=True
+  wide60         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   19 cost=   19.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/124.69 Uok=True sound=True
+  cancel         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   26 cost=   26.00 acc=True  err/tol=   0.0964 bnd/tol=    0.819 avgkeep=8.56/49.62 Uok=True sound=True
+  illcond        pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=    0.843 bnd/tol=    0.878 avgkeep=1.5/124.12 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   20 cost=   20.00 acc=True  err/tol=    0.479 bnd/tol=     0.64 avgkeep=6.5/46.12 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  normal         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=17 cap=   pass=    8 cost=    8.50 acc=True  err/tol=    0.257 bnd/tol=    0.746 avgkeep=7.0/9.0 Uok=True sound=True
+  wide60         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0415 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000       pruned_grouping  group_sorted_pruned var=sorted D=  16 s=17 cap=   pass=   19 cost=   20.19 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/124.69 Uok=True sound=True
+  cancel         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  hpc_lognormal  pruned_grouping  group_sorted_pruned var=sorted D=  16 s=17 cap=   pass=   26 cost=   27.62 acc=True  err/tol=   0.0964 bnd/tol=    0.819 avgkeep=8.56/49.62 Uok=True sound=True
+  illcond        pruned_grouping  group_sorted_pruned var=sorted D=  16 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  wide60_rm      pruned_grouping  group_sorted_pruned var=sorted D=  16 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol= 0.000311 bnd/tol=   0.0495 avgkeep=1.0/3.0 Uok=True sound=True
+  wide1000_rm    pruned_grouping  group_sorted_pruned var=sorted D=  16 s=17 cap=   pass=   20 cost=   21.25 acc=True  err/tol=   0.0561 bnd/tol=   0.0894 avgkeep=1.5/124.12 Uok=True sound=True
+  hpc_rm         pruned_grouping  group_sorted_pruned var=sorted D=  16 s=17 cap=   pass=   20 cost=   21.25 acc=True  err/tol=    0.191 bnd/tol=    0.572 avgkeep=6.5/46.12 Uok=True sound=True
+  illcond_rm     pruned_grouping  group_sorted_pruned var=sorted D=  16 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+
+== adversarial cases (including general-mantissa anti-correlated and cross-bin cancellation)
+  adv_anticorr64 pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr64 pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=False err/tol=  5.5e+11 bnd/tol=  5.5e+11 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr64 pruned_grouping  group_global_pruned var=global D=  64 s=16 cap=   pass=    0 cost=    0.00 acc=False err/tol= 7.04e+13 bnd/tol= 2.81e+14 avgkeep=0.0/1.0 Uok=True sound=True
+  adv_anticorr64 pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_anticorr64 pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    2 cost=    2.25 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_anticorr64 pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_anticorr64 pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_anticorr64 adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=False err/tol= 8.69e+13 bnd/tol= 8.88e+15 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_anticorr64 adaptive_s       baseline_adaptive_s var=       D=     s=31 cap=40 pass=    2 cost=    2.94 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_anticorr64 kblock_fallback  kblock             var=       D=     s=16 cap=   pass=  128 cost=  128.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+
+  adv_anticorr32 pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr32 pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr32 pruned_grouping  group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr32 pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr32 pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    2 cost=    2.25 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_anticorr32 pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_anticorr32 pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_anticorr32 adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_anticorr32 adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_anticorr32 kblock_fallback  kblock             var=       D=     s=16 cap=   pass=  128 cost=  128.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+
+  adv_anticorr16 pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr16 pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr16 pruned_grouping  group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr16 pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr16 pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr16 pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr16 pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr16 adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_anticorr16 adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_anticorr16 kblock_fallback  kblock             var=       D=     s=16 cap=   pass=  128 cost=  128.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+
+  adv_anticorr8  pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr8  pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr8  pruned_grouping  group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr8  pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr8  pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr8  pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr8  pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_anticorr8  adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_anticorr8  adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_anticorr8  kblock_fallback  kblock             var=       D=     s=16 cap=   pass=  128 cost=  128.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+
+  adv_crossbin   pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_crossbin   pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_crossbin   pruned_grouping  group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_crossbin   pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_crossbin   pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_crossbin   pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_crossbin   pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_crossbin   adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_crossbin   adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_crossbin   kblock_fallback  kblock             var=       D=     s=16 cap=   pass=  128 cost=  128.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+
+  adv_rm_anticorr95 pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=False err/tol= 2.01e+06 bnd/tol= 2.07e+08 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr95 pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=  0.00493 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_rm_anticorr95 pruned_grouping  group_global_pruned var=global D=  64 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00493 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_rm_anticorr95 pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=  0.00493 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_rm_anticorr95 pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    2 cost=    2.25 acc=True  err/tol=  0.00493 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_rm_anticorr95 pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00493 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_rm_anticorr95 pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00493 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_rm_anticorr95 adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=False err/tol= 1.02e+24 bnd/tol= 1.22e+26 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_rm_anticorr95 adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=False err/tol= 1.02e+24 bnd/tol= 1.22e+26 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_rm_anticorr95 kblock_fallback  kblock             var=       D=     s=16 cap=   pass=  128 cost=  128.00 acc=True  err/tol=  0.00493 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+
+  adv_rm_anticorr31 pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=  0.00476 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr31 pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=False err/tol= 1.86e+03 bnd/tol= 2.15e+05 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr31 pruned_grouping  group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=False err/tol=  2.9e+04 bnd/tol= 3.43e+06 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr31 pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=    1 cost=    1.06 acc=False err/tol= 1.86e+03 bnd/tol= 2.15e+05 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr31 pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    2 cost=    2.25 acc=True  err/tol=  0.00476 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_rm_anticorr31 pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00476 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_rm_anticorr31 pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00476 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_rm_anticorr31 adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=False err/tol=  2.9e+04 bnd/tol= 3.43e+06 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_rm_anticorr31 adaptive_s       baseline_adaptive_s var=       D=     s=22 cap=40 pass=    2 cost=    2.38 acc=True  err/tol=  0.00514 bnd/tol=   0.0164 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_rm_anticorr31 kblock_fallback  kblock             var=       D=     s=16 cap=   pass=  128 cost=  128.00 acc=True  err/tol=  0.00476 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+
+  adv_rm_anticorr15 pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=  0.00482 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr15 pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=False err/tol=   0.0239 bnd/tol=     2.36 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr15 pruned_grouping  group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=False err/tol=    0.441 bnd/tol=     52.9 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr15 pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=    1 cost=    1.06 acc=False err/tol=   0.0239 bnd/tol=     2.36 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr15 pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=  0.00482 bnd/tol=   0.0315 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr15 pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=False err/tol=    0.441 bnd/tol=     52.9 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr15 pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=False err/tol=    0.441 bnd/tol=     52.9 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr15 adaptive_s       baseline_adaptive_s var=       D=     s=18 cap=19 pass=    2 cost=    2.12 acc=True  err/tol=  0.00482 bnd/tol=   0.0158 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_rm_anticorr15 adaptive_s       baseline_adaptive_s var=       D=     s=18 cap=40 pass=    2 cost=    2.12 acc=True  err/tol=  0.00482 bnd/tol=   0.0158 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_rm_anticorr15 kblock_fallback  kblock             var=       D=     s=16 cap=   pass=  128 cost=  128.00 acc=True  err/tol=  0.00482 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+
+  adv_rm_anticorr7 pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=  0.00479 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr7 pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=  0.00479 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr7 pruned_grouping  group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=  0.00479 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr7 pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=  0.00479 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr7 pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=  0.00479 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr7 pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=  0.00479 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr7 pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=  0.00479 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_anticorr7 adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=  0.00479 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_rm_anticorr7 adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=  0.00479 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_rm_anticorr7 kblock_fallback  kblock             var=       D=     s=16 cap=   pass=  128 cost=  128.00 acc=True  err/tol=  0.00479 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+
+  adv_rm_crossbin pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_crossbin pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=    0.711 bnd/tol=    0.742 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_crossbin pruned_grouping  group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=False err/tol=     10.3 bnd/tol=     10.3 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_crossbin pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=    2 cost=    2.12 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_rm_crossbin pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=   0.0173 bnd/tol=   0.0486 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_rm_crossbin pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_rm_crossbin pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True
+  adv_rm_crossbin adaptive_s       baseline_adaptive_s var=       D=     s=17 cap=19 pass=    2 cost=    2.06 acc=True  err/tol=    0.711 bnd/tol=    0.726 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_rm_crossbin adaptive_s       baseline_adaptive_s var=       D=     s=17 cap=40 pass=    2 cost=    2.06 acc=True  err/tol=    0.711 bnd/tol=    0.726 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_rm_crossbin kblock_fallback  kblock             var=       D=     s=16 cap=   pass=  128 cost=  128.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+
+  adv_ties       pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_ties       pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_ties       pruned_grouping  group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_ties       pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_ties       pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_ties       pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_ties       pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_ties       adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_ties       adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_ties       kblock_fallback  kblock             var=       D=     s=16 cap=   pass=  128 cost=  128.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+
+  adv_equal      pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_equal      pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_equal      pruned_grouping  group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_equal      pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_equal      pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    1 cost=    1.12 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_equal      pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_equal      pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True
+  adv_equal      adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_equal      adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_equal      kblock_fallback  kblock             var=       D=     s=16 cap=   pass=  128 cost=  128.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+
+  adv_zeros      pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=  6.1e-05 bnd/tol=   0.0312 avgkeep=0.56/0.56 Uok=True sound=True
+  adv_zeros      pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    1 cost=    1.06 acc=True  err/tol=  6.1e-05 bnd/tol=   0.0312 avgkeep=0.56/0.56 Uok=True sound=True
+  adv_zeros      pruned_grouping  group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=  6.1e-05 bnd/tol=   0.0312 avgkeep=0.56/0.56 Uok=True sound=True
+  adv_zeros      pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=    3 cost=    3.19 acc=True  err/tol=  6.1e-05 bnd/tol=   0.0313 avgkeep=1.69/2.25 Uok=True sound=True
+  adv_zeros      pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=    3 cost=    3.38 acc=True  err/tol=   0.0227 bnd/tol=    0.599 avgkeep=1.69/3.38 Uok=True sound=True
+  adv_zeros      pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=    8 cost=    8.00 acc=True  err/tol=    0.148 bnd/tol=    0.997 avgkeep=4.12/8.25 Uok=True sound=True
+  adv_zeros      pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=    7 cost=    7.00 acc=True  err/tol=    0.212 bnd/tol=    0.959 avgkeep=3.62/6.75 Uok=True sound=True
+  adv_zeros      adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=  6.1e-05 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_zeros      adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=  6.1e-05 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_zeros      kblock_fallback  kblock             var=       D=     s=16 cap=   pass=  128 cost=  128.00 acc=True  err/tol=  6.1e-05 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+
+  adv_multiscale pruned_grouping  group_global_pruned var=global D=  96 s=32 cap=   pass=    1 cost=    2.00 acc=True  err/tol=  0.00566 bnd/tol=   0.0371 avgkeep=1.0/4.0 Uok=True sound=True
+  adv_multiscale pruned_grouping  group_global_pruned var=global D=  64 s=17 cap=   pass=    8 cost=    8.50 acc=False err/tol=  5.7e+06 bnd/tol= 4.31e+08 avgkeep=4.69/6.94 Uok=True sound=True
+  adv_multiscale pruned_grouping  group_global_pruned var=global D=  64 s=16 cap=   pass=    8 cost=    8.00 acc=False err/tol= 1.87e+08 bnd/tol= 8.87e+09 avgkeep=5.88/6.94 Uok=True sound=True
+  adv_multiscale pruned_grouping  group_global_pruned var=global D=  32 s=17 cap=   pass=   22 cost=   23.38 acc=False err/tol=     6.82 bnd/tol=     14.1 avgkeep=8.25/19.75 Uok=True sound=True
+  adv_multiscale pruned_grouping  group_sorted_pruned var=sorted D=  24 s=18 cap=   pass=   10 cost=   11.25 acc=True  err/tol=    0.449 bnd/tol=    0.962 avgkeep=4.94/30.19 Uok=True sound=True
+  adv_multiscale pruned_grouping  group_global_pruned var=global D=  16 s=16 cap=   pass=   19 cost=   19.00 acc=True  err/tol=    0.219 bnd/tol=    0.973 avgkeep=7.0/52.31 Uok=True sound=True
+  adv_multiscale pruned_grouping  group_sorted_pruned var=sorted D=  16 s=16 cap=   pass=   17 cost=   17.00 acc=True  err/tol=    0.228 bnd/tol=    0.972 avgkeep=7.0/50.31 Uok=True sound=True
+  adv_multiscale adaptive_s       baseline_adaptive_s var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=False err/tol= 9.87e+07 bnd/tol= 2.06e+11 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_multiscale adaptive_s       baseline_adaptive_s var=       D=     s=27 cap=40 pass=    2 cost=    2.69 acc=True  err/tol=  0.00566 bnd/tol=   0.0632 avgkeep=0.0/0.0 Uok=True sound=True
+  adv_multiscale kblock_fallback  kblock             var=       D=     s=16 cap=   pass=  128 cost=  128.00 acc=True  err/tol=  0.00566 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True
+
+== C. coarse-to-fine Delta refinement, s=16, Delta 64->32->16->8->4, B=1 fallback when the next level would push executed passes past K=128
+  normal         coarse_to_fine   group_global_pruned var=global D=  16 s=16 cap=   pass=   13 cost=   13.00 acc=True  err/tol=    0.309 bnd/tol=    0.983 avgkeep=7.06/9.0 Uok=True sound=True  levels=64:s16:1p:FAIL;32:s16:4p:FAIL;16:s16:8p:OK fallback=False
+  wide60         coarse_to_fine   group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True  levels=64:s16:1p:OK fallback=False
+  wide1000       coarse_to_fine   group_global_pruned var=global D=  64 s=16 cap=   pass=    9 cost=    9.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/100.81 Uok=True sound=True  levels=64:s16:9p:OK fallback=False
+  cancel         coarse_to_fine   group_global_pruned var=global D=  32 s=16 cap=   pass=    3 cost=    3.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  levels=64:s16:1p:FAIL;32:s16:2p:OK fallback=False
+  hpc_lognormal  coarse_to_fine   group_global_pruned var=global D=  32 s=16 cap=   pass=   26 cost=   26.00 acc=True  err/tol=    0.165 bnd/tol=    0.818 avgkeep=5.69/21.38 Uok=True sound=True  levels=64:s16:11p:FAIL;32:s16:15p:OK fallback=False
+  illcond        coarse_to_fine   group_global_pruned var=global D=  64 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  levels=64:s16:2p:OK fallback=False
+  wide60_rm      coarse_to_fine   group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0861 avgkeep=1.0/1.0 Uok=True sound=True  levels=64:s16:1p:OK fallback=False
+  wide1000_rm    coarse_to_fine   kblock_fallback    var=       D=     s=16 cap=   pass=  384 cost=  384.00 acc=True  err/tol=  0.00634 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  levels=64:s16:256p:FAIL;B=1:s16:128p:OK fallback=True
+  hpc_rm         coarse_to_fine   group_global_pruned var=global D=  16 s=16 cap=   pass=   83 cost=   83.00 acc=True  err/tol=     0.17 bnd/tol=    0.484 avgkeep=7.38/50.12 Uok=True sound=True  levels=64:s16:11p:FAIL;32:s16:34p:FAIL;16:s16:38p:OK fallback=False
+  illcond_rm     coarse_to_fine   group_global_pruned var=global D=  64 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  levels=64:s16:2p:OK fallback=False
+  adv_anticorr64 coarse_to_fine   group_global_pruned var=global D=  32 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  levels=64:s16:0p:FAIL;32:s16:2p:OK fallback=False
+  adv_anticorr32 coarse_to_fine   group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True  levels=64:s16:1p:OK fallback=False
+  adv_anticorr16 coarse_to_fine   group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True  levels=64:s16:1p:OK fallback=False
+  adv_anticorr8  coarse_to_fine   group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True  levels=64:s16:1p:OK fallback=False
+  adv_crossbin   coarse_to_fine   group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True  levels=64:s16:1p:OK fallback=False
+  adv_rm_anticorr95 coarse_to_fine   group_global_pruned var=global D=  64 s=16 cap=   pass=    2 cost=    2.00 acc=True  err/tol=  0.00493 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  levels=64:s16:2p:OK fallback=False
+  adv_rm_anticorr31 coarse_to_fine   group_global_pruned var=global D=  16 s=16 cap=   pass=    4 cost=    4.00 acc=True  err/tol=  0.00476 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  levels=64:s16:1p:FAIL;32:s16:1p:FAIL;16:s16:2p:OK fallback=False
+  adv_rm_anticorr15 coarse_to_fine   group_global_pruned var=global D=   8 s=16 cap=   pass=    5 cost=    5.00 acc=True  err/tol=  0.00482 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  levels=64:s16:1p:FAIL;32:s16:1p:FAIL;16:s16:1p:FAIL;8:s16:2p:OK fallback=False
+  adv_rm_anticorr7 coarse_to_fine   group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=  0.00479 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True  levels=64:s16:1p:OK fallback=False
+  adv_rm_crossbin coarse_to_fine   group_global_pruned var=global D=  32 s=16 cap=   pass=    3 cost=    3.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  levels=64:s16:1p:FAIL;32:s16:2p:OK fallback=False
+  adv_ties       coarse_to_fine   group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True  levels=64:s16:1p:OK fallback=False
+  adv_equal      coarse_to_fine   group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=1.0/1.0 Uok=True sound=True  levels=64:s16:1p:OK fallback=False
+  adv_zeros      coarse_to_fine   group_global_pruned var=global D=  64 s=16 cap=   pass=    1 cost=    1.00 acc=True  err/tol=  6.1e-05 bnd/tol=   0.0312 avgkeep=0.56/0.56 Uok=True sound=True  levels=64:s16:1p:OK fallback=False
+  adv_multiscale coarse_to_fine   group_global_pruned var=global D=  16 s=16 cap=   pass=   51 cost=   51.00 acc=True  err/tol=    0.219 bnd/tol=    0.973 avgkeep=7.0/52.31 Uok=True sound=True  levels=64:s16:8p:FAIL;32:s16:24p:FAIL;16:s16:19p:OK fallback=False
+
+== D. hybrid selector: predictive planner (pre-analysis, no discarded passes) vs probe/retry (online, counts discarded probes/levels)
+  normal         hybrid           baseline           var=       D=     s=17 cap=19 pass=    1 cost=    1.06 acc=True  err/tol=   0.0047 bnd/tol=    0.228 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  normal         hybrid_probe     baseline           var=       D=     s=17 cap=19 pass=    2 cost=    2.06 acc=True  err/tol=   0.0047 bnd/tol=    0.228 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17}
+  wide60         hybrid           baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  wide60         hybrid_probe     baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+  wide1000       hybrid           group_sorted_pruned var=sorted D=  64 s=17 cap=19 pass=    8 cost=    8.50 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.44/96.19 Uok=True sound=True  chosen={'kind': 'group', 's': 17, 'delta': 64, 'variant': 'sorted', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  wide1000       hybrid_probe     group_sorted_pruned var=sorted D=  16 s=17 cap=19 pass=   20 cost=   21.19 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/124.69 Uok=True sound=True  chosen=None
+  cancel         hybrid           baseline           var=       D=     s=17 cap=19 pass=    1 cost=    1.06 acc=True  err/tol=    0.346 bnd/tol=    0.362 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  cancel         hybrid_probe     baseline           var=       D=     s=17 cap=19 pass=    2 cost=    2.06 acc=True  err/tol=    0.346 bnd/tol=    0.362 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17}
+  hpc_lognormal  hybrid           group_sorted_pruned var=sorted D=  64 s=17 cap=19 pass=    4 cost=    4.25 acc=True  err/tol=   0.0615 bnd/tol=    0.281 avgkeep=2.38/7.31 Uok=True sound=True  chosen={'kind': 'group', 's': 17, 'delta': 64, 'variant': 'sorted', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  hpc_lognormal  hybrid_probe     group_global_pruned var=global D=  64 s=17 cap=19 pass=    7 cost=    7.38 acc=True  err/tol=   0.0276 bnd/tol=    0.157 avgkeep=3.44/9.0 Uok=True sound=True  chosen=None
+  illcond        hybrid           group_global_pruned var=global D=  16 s=16 cap=19 pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen={'kind': 'group', 's': 16, 'delta': 16, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  illcond        hybrid_probe     group_global_pruned var=global D=  16 s=16 cap=19 pass=    3 cost=    3.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen=None
+  wide60_rm      hybrid           baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0705 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  wide60_rm      hybrid_probe     baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0705 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+  wide1000_rm    hybrid           group_global_pruned var=global D=  32 s=19 cap=19 pass=   15 cost=   17.81 acc=True  err/tol=    0.123 bnd/tol=    0.152 avgkeep=1.5/120.0 Uok=True sound=True  chosen={'kind': 'group', 's': 19, 'delta': 32, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  wide1000_rm    hybrid_probe     group_sorted_pruned var=sorted D=  16 s=17 cap=19 pass=   21 cost=   22.25 acc=True  err/tol=   0.0561 bnd/tol=   0.0894 avgkeep=1.5/124.12 Uok=True sound=True  chosen=None
+  hpc_rm         hybrid           group_sorted_pruned var=sorted D=  24 s=18 cap=19 pass=   12 cost=   13.50 acc=True  err/tol=     0.65 bnd/tol=    0.677 avgkeep=4.69/29.81 Uok=True sound=True  chosen={'kind': 'group', 's': 18, 'delta': 24, 'variant': 'sorted', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  hpc_rm         hybrid_probe     group_sorted_pruned var=sorted D=  16 s=17 cap=19 pass=   21 cost=   22.25 acc=True  err/tol=    0.191 bnd/tol=    0.572 avgkeep=6.5/46.12 Uok=True sound=True  chosen=None
+  illcond_rm     hybrid           group_global_pruned var=global D=  16 s=16 cap=19 pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen={'kind': 'group', 's': 16, 'delta': 16, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  illcond_rm     hybrid_probe     group_global_pruned var=global D=  16 s=16 cap=19 pass=    3 cost=    3.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen=None
+
+  normal         hybrid           baseline           var=       D=     s=17 cap=24 pass=    1 cost=    1.06 acc=True  err/tol=   0.0047 bnd/tol=    0.228 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  normal         hybrid_probe     baseline           var=       D=     s=17 cap=24 pass=    2 cost=    2.06 acc=True  err/tol=   0.0047 bnd/tol=    0.228 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17}
+  wide60         hybrid           baseline           var=       D=     s=16 cap=24 pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  wide60         hybrid_probe     baseline           var=       D=     s=16 cap=24 pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+  wide1000       hybrid           group_global_pruned var=global D=  96 s=24 cap=24 pass=    5 cost=    7.50 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/77.62 Uok=True sound=True  chosen={'kind': 'group', 's': 24, 'delta': 96, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  wide1000       hybrid_probe     group_global_pruned var=global D=  32 s=24 cap=24 pass=   18 cost=   26.50 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.5/120.5 Uok=True sound=True  chosen=None
+  cancel         hybrid           baseline           var=       D=     s=17 cap=24 pass=    1 cost=    1.06 acc=True  err/tol=    0.346 bnd/tol=    0.362 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  cancel         hybrid_probe     baseline           var=       D=     s=17 cap=24 pass=    2 cost=    2.06 acc=True  err/tol=    0.346 bnd/tol=    0.362 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17}
+  hpc_lognormal  hybrid           group_sorted_pruned var=sorted D=  64 s=17 cap=24 pass=    4 cost=    4.25 acc=True  err/tol=   0.0615 bnd/tol=    0.281 avgkeep=2.38/7.31 Uok=True sound=True  chosen={'kind': 'group', 's': 17, 'delta': 64, 'variant': 'sorted', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  hpc_lognormal  hybrid_probe     group_global_pruned var=global D=  64 s=17 cap=24 pass=    7 cost=    7.38 acc=True  err/tol=   0.0276 bnd/tol=    0.157 avgkeep=3.44/9.0 Uok=True sound=True  chosen=None
+  illcond        hybrid           group_global_pruned var=global D=  16 s=16 cap=24 pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen={'kind': 'group', 's': 16, 'delta': 16, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  illcond        hybrid_probe     group_global_pruned var=global D=  16 s=16 cap=24 pass=    3 cost=    3.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen=None
+  wide60_rm      hybrid           baseline           var=       D=     s=16 cap=24 pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0705 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  wide60_rm      hybrid_probe     baseline           var=       D=     s=16 cap=24 pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0705 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+  wide1000_rm    hybrid           group_global_pruned var=global D=  48 s=24 cap=24 pass=   11 cost=   16.50 acc=True  err/tol=    0.307 bnd/tol=    0.343 avgkeep=1.38/111.31 Uok=True sound=True  chosen={'kind': 'group', 's': 24, 'delta': 48, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  wide1000_rm    hybrid_probe     group_global_pruned var=global D=  32 s=24 cap=24 pass=   16 cost=   23.50 acc=True  err/tol=   0.0126 bnd/tol=   0.0667 avgkeep=1.5/120.0 Uok=True sound=True  chosen=None
+  hpc_rm         hybrid           group_global_pruned var=global D=  64 s=24 cap=24 pass=    4 cost=    6.00 acc=True  err/tol=     0.28 bnd/tol=    0.312 avgkeep=2.56/8.88 Uok=True sound=True  chosen={'kind': 'group', 's': 24, 'delta': 64, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  hpc_rm         hybrid_probe     group_global_pruned var=global D=  32 s=24 cap=24 pass=   14 cost=   20.50 acc=True  err/tol=   0.0798 bnd/tol=    0.255 avgkeep=4.12/20.62 Uok=True sound=True  chosen=None
+  illcond_rm     hybrid           group_global_pruned var=global D=  16 s=16 cap=24 pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen={'kind': 'group', 's': 16, 'delta': 16, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  illcond_rm     hybrid_probe     group_global_pruned var=global D=  16 s=16 cap=24 pass=    3 cost=    3.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen=None
+
+  normal         hybrid           baseline           var=       D=     s=17 cap=32 pass=    1 cost=    1.06 acc=True  err/tol=   0.0047 bnd/tol=    0.228 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  normal         hybrid_probe     baseline           var=       D=     s=17 cap=32 pass=    2 cost=    2.06 acc=True  err/tol=   0.0047 bnd/tol=    0.228 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17}
+  wide60         hybrid           baseline           var=       D=     s=16 cap=32 pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  wide60         hybrid_probe     baseline           var=       D=     s=16 cap=32 pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+  wide1000       hybrid           group_sorted_pruned var=sorted D=  96 s=28 cap=32 pass=    4 cost=    7.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.25/73.12 Uok=True sound=True  chosen={'kind': 'group', 's': 28, 'delta': 96, 'variant': 'sorted', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  wide1000       hybrid_probe     group_global_pruned var=global D=  64 s=32 cap=32 pass=   10 cost=   19.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/100.81 Uok=True sound=True  chosen=None
+  cancel         hybrid           baseline           var=       D=     s=17 cap=32 pass=    1 cost=    1.06 acc=True  err/tol=    0.346 bnd/tol=    0.362 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  cancel         hybrid_probe     baseline           var=       D=     s=17 cap=32 pass=    2 cost=    2.06 acc=True  err/tol=    0.346 bnd/tol=    0.362 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17}
+  hpc_lognormal  hybrid           group_sorted_pruned var=sorted D=  64 s=17 cap=32 pass=    4 cost=    4.25 acc=True  err/tol=   0.0615 bnd/tol=    0.281 avgkeep=2.38/7.31 Uok=True sound=True  chosen={'kind': 'group', 's': 17, 'delta': 64, 'variant': 'sorted', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  hpc_lognormal  hybrid_probe     group_global_pruned var=global D=  64 s=17 cap=32 pass=    7 cost=    7.38 acc=True  err/tol=   0.0276 bnd/tol=    0.157 avgkeep=3.44/9.0 Uok=True sound=True  chosen=None
+  illcond        hybrid           group_global_pruned var=global D=  16 s=16 cap=32 pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen={'kind': 'group', 's': 16, 'delta': 16, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  illcond        hybrid_probe     group_global_pruned var=global D=  16 s=16 cap=32 pass=    3 cost=    3.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen=None
+  wide60_rm      hybrid           baseline           var=       D=     s=16 cap=32 pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0705 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  wide60_rm      hybrid_probe     baseline           var=       D=     s=16 cap=32 pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0705 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+  wide1000_rm    hybrid           group_global_pruned var=global D=  96 s=32 cap=32 pass=    5 cost=   10.00 acc=True  err/tol=     0.15 bnd/tol=    0.185 avgkeep=1.25/77.0 Uok=True sound=True  chosen={'kind': 'group', 's': 32, 'delta': 96, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  wide1000_rm    hybrid_probe     group_global_pruned var=global D=  64 s=32 cap=32 pass=    9 cost=   17.00 acc=True  err/tol=  0.00634 bnd/tol=   0.0439 avgkeep=1.38/100.5 Uok=True sound=True  chosen=None
+  hpc_rm         hybrid           baseline           var=       D=     s=32 cap=32 pass=    1 cost=    2.00 acc=True  err/tol=  0.00622 bnd/tol=    0.915 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 32, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  hpc_rm         hybrid_probe     group_global_pruned var=global D=  64 s=32 cap=32 pass=    5 cost=    9.00 acc=True  err/tol=   0.0334 bnd/tol=    0.119 avgkeep=2.56/8.88 Uok=True sound=True  chosen=None
+  illcond_rm     hybrid           group_global_pruned var=global D=  16 s=16 cap=32 pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen={'kind': 'group', 's': 16, 'delta': 16, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  illcond_rm     hybrid_probe     group_global_pruned var=global D=  16 s=16 cap=32 pass=    3 cost=    3.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen=None
+
+  normal         hybrid           baseline           var=       D=     s=17 cap=40 pass=    1 cost=    1.06 acc=True  err/tol=   0.0047 bnd/tol=    0.228 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  normal         hybrid_probe     baseline           var=       D=     s=17 cap=40 pass=    2 cost=    2.06 acc=True  err/tol=   0.0047 bnd/tol=    0.228 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17}
+  wide60         hybrid           baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  wide60         hybrid_probe     baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol= 5.96e-08 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+  wide1000       hybrid           group_sorted_pruned var=sorted D=  96 s=28 cap=40 pass=    4 cost=    7.00 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.25/73.12 Uok=True sound=True  chosen={'kind': 'group', 's': 28, 'delta': 96, 'variant': 'sorted', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  wide1000       hybrid_probe     group_global_pruned var=global D=  96 s=36 cap=40 pass=    6 cost=   12.25 acc=True  err/tol=    0.125 bnd/tol=    0.531 avgkeep=1.38/77.62 Uok=True sound=True  chosen=None
+  cancel         hybrid           baseline           var=       D=     s=17 cap=40 pass=    1 cost=    1.06 acc=True  err/tol=    0.346 bnd/tol=    0.362 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  cancel         hybrid_probe     baseline           var=       D=     s=17 cap=40 pass=    2 cost=    2.06 acc=True  err/tol=    0.346 bnd/tol=    0.362 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17}
+  hpc_lognormal  hybrid           baseline           var=       D=     s=40 cap=40 pass=    1 cost=    2.50 acc=True  err/tol=   0.0039 bnd/tol=   0.0441 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 40, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  hpc_lognormal  hybrid_probe     baseline           var=       D=     s=40 cap=40 pass=    2 cost=    3.50 acc=True  err/tol=   0.0039 bnd/tol=   0.0441 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 40}
+  illcond        hybrid           group_global_pruned var=global D=  16 s=16 cap=40 pass=    2 cost=    2.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen={'kind': 'group', 's': 16, 'delta': 16, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  illcond        hybrid_probe     group_global_pruned var=global D=  16 s=16 cap=40 pass=    3 cost=    3.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen=None
+  wide60_rm      hybrid           baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0705 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  wide60_rm      hybrid_probe     baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol= 0.000311 bnd/tol=   0.0705 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+  wide1000_rm    hybrid           group_global_pruned var=global D=  96 s=32 cap=40 pass=    5 cost=   10.00 acc=True  err/tol=     0.15 bnd/tol=    0.185 avgkeep=1.25/77.0 Uok=True sound=True  chosen={'kind': 'group', 's': 32, 'delta': 96, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  wide1000_rm    hybrid_probe     group_global_pruned var=global D=  96 s=40 cap=40 pass=    6 cost=   13.50 acc=True  err/tol=  0.00634 bnd/tol=   0.0439 avgkeep=1.25/77.0 Uok=True sound=True  chosen=None
+  hpc_rm         hybrid           baseline           var=       D=     s=32 cap=40 pass=    1 cost=    2.00 acc=True  err/tol=  0.00622 bnd/tol=    0.915 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 32, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  hpc_rm         hybrid_probe     baseline           var=       D=     s=33 cap=40 pass=    2 cost=    3.06 acc=True  err/tol=  0.00614 bnd/tol=   0.0994 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 33}
+  illcond_rm     hybrid           group_global_pruned var=global D=  16 s=16 cap=40 pass=    2 cost=    2.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen={'kind': 'group', 's': 16, 'delta': 16, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  illcond_rm     hybrid_probe     group_global_pruned var=global D=  16 s=16 cap=40 pass=    3 cost=    3.00 acc=True  err/tol=  0.00483 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen=None
+
+  adv_anticorr64 hybrid           baseline           var=       D=     s=18 cap=19 pass=    1 cost=    1.12 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 18, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_anticorr64 hybrid_probe     group_global_pruned var=global D=  16 s=16 cap=19 pass=    3 cost=    3.00 acc=True  err/tol=        0 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen=None
+  adv_anticorr64 hybrid           baseline           var=       D=     s=18 cap=40 pass=    1 cost=    1.12 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 18, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_anticorr64 hybrid_probe     baseline           var=       D=     s=31 cap=40 pass=    2 cost=    2.94 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 31}
+
+  adv_anticorr32 hybrid           baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_anticorr32 hybrid_probe     baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+  adv_anticorr32 hybrid           baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_anticorr32 hybrid_probe     baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+
+  adv_anticorr16 hybrid           baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_anticorr16 hybrid_probe     baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+  adv_anticorr16 hybrid           baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_anticorr16 hybrid_probe     baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+
+  adv_anticorr8  hybrid           baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_anticorr8  hybrid_probe     baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+  adv_anticorr8  hybrid           baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_anticorr8  hybrid_probe     baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+
+  adv_crossbin   hybrid           baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_crossbin   hybrid_probe     baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+  adv_crossbin   hybrid           baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_crossbin   hybrid_probe     baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+
+  adv_rm_anticorr95 hybrid           group_global_pruned var=global D=  16 s=16 cap=19 pass=    2 cost=    2.00 acc=True  err/tol=  0.00493 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen={'kind': 'group', 's': 16, 'delta': 16, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  adv_rm_anticorr95 hybrid_probe     group_global_pruned var=global D=  16 s=16 cap=19 pass=    3 cost=    3.00 acc=True  err/tol=  0.00493 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen=None
+  adv_rm_anticorr95 hybrid           group_global_pruned var=global D=  16 s=16 cap=40 pass=    2 cost=    2.00 acc=True  err/tol=  0.00493 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen={'kind': 'group', 's': 16, 'delta': 16, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  adv_rm_anticorr95 hybrid_probe     group_global_pruned var=global D=  16 s=16 cap=40 pass=    3 cost=    3.00 acc=True  err/tol=  0.00493 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen=None
+
+  adv_rm_anticorr31 hybrid           group_global_pruned var=global D=  16 s=16 cap=19 pass=    2 cost=    2.00 acc=True  err/tol=  0.00476 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen={'kind': 'group', 's': 16, 'delta': 16, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  adv_rm_anticorr31 hybrid_probe     group_global_pruned var=global D=  16 s=16 cap=19 pass=    3 cost=    3.00 acc=True  err/tol=  0.00476 bnd/tol=   0.0312 avgkeep=2.0/2.0 Uok=True sound=True  chosen=None
+  adv_rm_anticorr31 hybrid           baseline           var=       D=     s=22 cap=40 pass=    1 cost=    1.38 acc=True  err/tol=  0.00514 bnd/tol=   0.0164 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 22, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_rm_anticorr31 hybrid_probe     baseline           var=       D=     s=22 cap=40 pass=    2 cost=    2.38 acc=True  err/tol=  0.00514 bnd/tol=   0.0164 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 22}
+
+  adv_rm_anticorr15 hybrid           baseline           var=       D=     s=18 cap=19 pass=    1 cost=    1.12 acc=True  err/tol=  0.00482 bnd/tol=   0.0158 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 18, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_rm_anticorr15 hybrid_probe     baseline           var=       D=     s=18 cap=19 pass=    2 cost=    2.12 acc=True  err/tol=  0.00482 bnd/tol=   0.0158 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 18}
+  adv_rm_anticorr15 hybrid           baseline           var=       D=     s=18 cap=40 pass=    1 cost=    1.12 acc=True  err/tol=  0.00482 bnd/tol=   0.0158 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 18, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_rm_anticorr15 hybrid_probe     baseline           var=       D=     s=18 cap=40 pass=    2 cost=    2.12 acc=True  err/tol=  0.00482 bnd/tol=   0.0158 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 18}
+
+  adv_rm_anticorr7 hybrid           baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=  0.00479 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_rm_anticorr7 hybrid_probe     baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=  0.00479 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+  adv_rm_anticorr7 hybrid           baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=  0.00479 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_rm_anticorr7 hybrid_probe     baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=  0.00479 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+
+  adv_rm_crossbin hybrid           baseline           var=       D=     s=17 cap=19 pass=    1 cost=    1.06 acc=True  err/tol=    0.711 bnd/tol=    0.726 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_rm_crossbin hybrid_probe     baseline           var=       D=     s=17 cap=19 pass=    2 cost=    2.06 acc=True  err/tol=    0.711 bnd/tol=    0.726 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17}
+  adv_rm_crossbin hybrid           baseline           var=       D=     s=17 cap=40 pass=    1 cost=    1.06 acc=True  err/tol=    0.711 bnd/tol=    0.726 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_rm_crossbin hybrid_probe     baseline           var=       D=     s=17 cap=40 pass=    2 cost=    2.06 acc=True  err/tol=    0.711 bnd/tol=    0.726 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 17}
+
+  adv_ties       hybrid           baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_ties       hybrid_probe     baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+  adv_ties       hybrid           baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_ties       hybrid_probe     baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+
+  adv_equal      hybrid           baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_equal      hybrid_probe     baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+  adv_equal      hybrid           baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_equal      hybrid_probe     baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=        0 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+
+  adv_zeros      hybrid           baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=  6.1e-05 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_zeros      hybrid_probe     baseline           var=       D=     s=16 cap=19 pass=    1 cost=    1.00 acc=True  err/tol=  6.1e-05 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+  adv_zeros      hybrid           baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=  6.1e-05 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_zeros      hybrid_probe     baseline           var=       D=     s=16 cap=40 pass=    1 cost=    1.00 acc=True  err/tol=  6.1e-05 bnd/tol=   0.0156 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 16}
+
+  adv_multiscale hybrid           group_global_pruned var=global D=  32 s=19 cap=19 pass=    6 cost=    7.12 acc=True  err/tol=    0.254 bnd/tol=    0.672 avgkeep=3.81/19.75 Uok=True sound=True  chosen={'kind': 'group', 's': 19, 'delta': 32, 'variant': 'global', 'u_field': 'Uelem', 'order': 'U', 'select': 'prefix', 'bound_mode': 'lead'}
+  adv_multiscale hybrid_probe     group_sorted_pruned var=sorted D=  16 s=17 cap=19 pass=   18 cost=   19.06 acc=True  err/tol=    0.231 bnd/tol=    0.958 avgkeep=7.0/50.31 Uok=True sound=True  chosen=None
+  adv_multiscale hybrid           baseline           var=       D=     s=28 cap=40 pass=    1 cost=    1.75 acc=True  err/tol=  0.00566 bnd/tol=   0.0213 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 28, 'delta': None, 'variant': None, 'u_field': None, 'order': None, 'select': None, 'bound_mode': None}
+  adv_multiscale hybrid_probe     baseline           var=       D=     s=27 cap=40 pass=    2 cost=    2.69 acc=True  err/tol=  0.00566 bnd/tol=   0.0632 avgkeep=0.0/0.0 Uok=True sound=True  chosen={'kind': 'baseline', 's': 27}
+
+== seed sensitivity (seeds 1, 2, 3, 20261231; + canonical)
+  seed 20261230: done (180 rows so far)
+  seed 1: done (360 rows so far)
+  seed 2: done (540 rows so far)
+  seed 3: done (720 rows so far)
+  seed 20261231: done (900 rows so far)
+  seed 20261230 totals: D64s17_g=308.12, D64s17_g_ok=8, D96s32_g=48.00, D96s32_g_ok=10, adaptive_s_c40=16.69, hybrid_pre_c19=52.19, hybrid_pre_c40=29.62
+  seed 1 totals: D64s17_g=308.12, D64s17_g_ok=8, D96s32_g=276.00, D96s32_g_ok=8, adaptive_s_c40=16.81, hybrid_pre_c19=52.56, hybrid_pre_c40=30.62
+  seed 2 totals: D64s17_g=306.00, D64s17_g_ok=8, D96s32_g=276.00, D96s32_g_ok=9, adaptive_s_c40=14.19, hybrid_pre_c19=58.00, hybrid_pre_c40=34.12
+  seed 3 totals: D64s17_g=306.00, D64s17_g_ok=8, D96s32_g=48.00, D96s32_g_ok=10, adaptive_s_c40=15.12, hybrid_pre_c19=47.81, hybrid_pre_c40=27.88
+  seed 20261231 totals: D64s17_g=304.94, D64s17_g_ok=8, D96s32_g=256.00, D96s32_g_ok=9, adaptive_s_c40=16.25, hybrid_pre_c19=52.44, hybrid_pre_c40=30.88
+

@@ -1,0 +1,249 @@
+round-2 wide-dynamic sweep: M=4 N=4 K=128 seed=20261230
+cost = tile_passes * s / 16; tol = gamma_K * sum|a b|; gamma_K = K*2^-53/(1-K*2^-53)
+
+== case normal
+  baseline      s=14: passes=    1 cost=     0.88 err/tol=     4.06 bnd/tol=      966 over= 4/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=40/40.0 cap_bad=0
+  baseline      s=15: passes=    1 cost=     0.94 err/tol=    0.252 bnd/tol=     76.8 over= 0/16 bnd_over=11 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=40/40.0 cap_bad=0
+  baseline      s=16: passes=    1 cost=     1.00 err/tol=   0.0047 bnd/tol=     3.98 over= 0/16 bnd_over= 4 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=40/40.0 cap_bad=0
+  baseline      s=17: passes=    1 cost=     1.06 err/tol=   0.0047 bnd/tol=    0.228 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=40/40.0 cap_bad=0
+  baseline      s=18: passes=    1 cost=     1.12 err/tol=   0.0047 bnd/tol=   0.0272 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=40/40.0 cap_bad=0
+  baseline      s=19: passes=    1 cost=     1.19 err/tol=   0.0047 bnd/tol=   0.0165 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=40/40.0 cap_bad=0
+  baseline      s=20: passes=    1 cost=     1.25 err/tol=   0.0047 bnd/tol=   0.0157 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=40/40.0 cap_bad=0
+  baseline      s=21: passes=    1 cost=     1.31 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=40/40.0 cap_bad=0
+  baseline      s=22: passes=    1 cost=     1.38 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=40/40.0 cap_bad=0
+  baseline      s=24: passes=    1 cost=     1.50 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=40/40.0 cap_bad=0
+  baseline      s=28: passes=    1 cost=     1.75 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=40/40.0 cap_bad=0
+  baseline      s=32: passes=    1 cost=     2.00 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=40/40.0 cap_bad=0
+  baseline      s=36: passes=    1 cost=     2.25 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=40/40.0 cap_bad=0
+  baseline      s=40: passes=    1 cost=     2.50 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=40/40.0 cap_bad=0
+  baseline      s=44: passes=    1 cost=     2.75 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=40/40.0 cap_bad=0
+  baseline      s=49: passes=    1 cost=     3.06 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=40/40.0 cap_bad=0
+  kblock        B= 4 s=16: passes=   32 cost=    32.00 err/tol=   0.0047 bnd/tol=   0.0254 over= 0/16 bnd_over= 0 pairs(max/avg)=32/32.0 grpA=32/32.0 spanA=39/24.2 cap_bad=0
+  kblock        B= 8 s=16: passes=   16 cost=    16.00 err/tol=   0.0047 bnd/tol=   0.0645 over= 0/16 bnd_over= 0 pairs(max/avg)=16/16.0 grpA=16/16.0 spanA=40/32.1 cap_bad=0
+  kblock        B=16 s=16: passes=    8 cost=     8.00 err/tol=   0.0047 bnd/tol=    0.167 over= 0/16 bnd_over= 0 pairs(max/avg)=8/8.0 grpA=8/8.0 spanA=40/36.5 cap_bad=0
+  kblock        B=32 s=16: passes=    4 cost=     4.00 err/tol=   0.0047 bnd/tol=    0.408 over= 0/16 bnd_over= 0 pairs(max/avg)=4/4.0 grpA=4/4.0 spanA=40/38.6 cap_bad=0
+  kblock        B=64 s=16: passes=    2 cost=     2.00 err/tol=  0.00737 bnd/tol=     1.57 over= 0/16 bnd_over= 2 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=40/39.6 cap_bad=0
+  kblock        B= 2 s=16: passes=   64 cost=    64.00 err/tol=   0.0047 bnd/tol=   0.0163 over= 0/16 bnd_over= 0 pairs(max/avg)=64/64.0 grpA=64/64.0 spanA=39/13.0 cap_bad=0
+  kblock        B= 1 s=16: passes=  128 cost=   128.00 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/128.0 grpA=128/128.0 spanA=0/0.0 cap_bad=0
+  group_global  global D= 4 s=16: passes=  120 cost=   120.00 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=82/75.9 grpA=11/11.0 spanA=3/2.6 cap_bad=0
+  group_global  global D= 5 s=16: passes=   80 cost=    80.00 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=64/60.8 grpA=9/9.0 spanA=4/3.4 cap_bad=0
+  group_global  global D= 8 s=17: passes=   35 cost=    37.19 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=33/29.8 grpA=6/6.0 spanA=7/5.8 cap_bad=0
+  group_global  global D= 8 s=16: passes=   35 cost=    35.00 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=33/29.8 grpA=6/6.0 spanA=7/5.8 cap_bad=0
+  group_global  global D=12 s=18: passes=   16 cost=    18.00 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=16/15.9 grpA=4/4.0 spanA=11/9.2 cap_bad=0
+  group_global  global D=12 s=16: passes=   16 cost=    16.00 err/tol=   0.0047 bnd/tol=   0.0291 over= 0/16 bnd_over= 0 pairs(max/avg)=16/15.9 grpA=4/4.0 spanA=11/9.2 cap_bad=0
+  group_global  global D=16 s=19: passes=    9 cost=    10.69 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=9/9.0 grpA=3/3.0 spanA=15/12.6 cap_bad=0
+  group_global  global D=16 s=16: passes=    9 cost=     9.00 err/tol=   0.0047 bnd/tol=    0.133 over= 0/16 bnd_over= 0 pairs(max/avg)=9/9.0 grpA=3/3.0 spanA=15/12.6 cap_bad=0
+  group_sorted  sorted D= 4 s=16: passes=  119 cost=   119.00 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=82/74.9 grpA=11/10.8 spanA=3/2.7 cap_bad=0
+  group_sorted  sorted D= 5 s=16: passes=   75 cost=    75.00 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=63/57.3 grpA=9/8.2 spanA=4/3.8 cap_bad=0
+  group_sorted  sorted D= 8 s=17: passes=   35 cost=    37.19 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=32/29.1 grpA=6/6.0 spanA=7/5.8 cap_bad=0
+  group_sorted  sorted D= 8 s=16: passes=   35 cost=    35.00 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=32/29.1 grpA=6/6.0 spanA=7/5.8 cap_bad=0
+  group_sorted  sorted D=12 s=18: passes=   16 cost=    18.00 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=16/15.8 grpA=4/4.0 spanA=11/9.2 cap_bad=0
+  group_sorted  sorted D=12 s=16: passes=   16 cost=    16.00 err/tol=   0.0047 bnd/tol=   0.0291 over= 0/16 bnd_over= 0 pairs(max/avg)=16/15.8 grpA=4/4.0 spanA=11/9.2 cap_bad=0
+  group_sorted  sorted D=16 s=19: passes=    9 cost=    10.69 err/tol=   0.0047 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=9/9.0 grpA=3/3.0 spanA=15/12.6 cap_bad=0
+  group_sorted  sorted D=16 s=16: passes=    9 cost=     9.00 err/tol=   0.0047 bnd/tol=    0.133 over= 0/16 bnd_over= 0 pairs(max/avg)=9/9.0 grpA=3/3.0 spanA=15/12.6 cap_bad=0
+
+== case wide60
+  baseline      s=14: passes=    1 cost=     0.88 err/tol= 5.96e-08 bnd/tol=       21 over= 0/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=60/60.0 cap_bad=0
+  baseline      s=15: passes=    1 cost=     0.94 err/tol= 5.96e-08 bnd/tol=     1.02 over= 0/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=60/60.0 cap_bad=0
+  baseline      s=16: passes=    1 cost=     1.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=60/60.0 cap_bad=0
+  baseline      s=17: passes=    1 cost=     1.06 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=60/60.0 cap_bad=0
+  baseline      s=18: passes=    1 cost=     1.12 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=60/60.0 cap_bad=0
+  baseline      s=19: passes=    1 cost=     1.19 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=60/60.0 cap_bad=0
+  baseline      s=20: passes=    1 cost=     1.25 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=60/60.0 cap_bad=0
+  baseline      s=21: passes=    1 cost=     1.31 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=60/60.0 cap_bad=0
+  baseline      s=22: passes=    1 cost=     1.38 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=60/60.0 cap_bad=0
+  baseline      s=24: passes=    1 cost=     1.50 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=60/60.0 cap_bad=0
+  baseline      s=28: passes=    1 cost=     1.75 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=60/60.0 cap_bad=0
+  baseline      s=32: passes=    1 cost=     2.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=60/60.0 cap_bad=0
+  baseline      s=36: passes=    1 cost=     2.25 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=60/60.0 cap_bad=0
+  baseline      s=40: passes=    1 cost=     2.50 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=60/60.0 cap_bad=0
+  baseline      s=44: passes=    1 cost=     2.75 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=60/60.0 cap_bad=0
+  baseline      s=49: passes=    1 cost=     3.06 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=60/60.0 cap_bad=0
+  kblock        B= 4 s=16: passes=   32 cost=    32.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=32/32.0 grpA=32/32.0 spanA=60/1.9 cap_bad=0
+  kblock        B= 8 s=16: passes=   16 cost=    16.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=16/16.0 grpA=16/16.0 spanA=60/3.8 cap_bad=0
+  kblock        B=16 s=16: passes=    8 cost=     8.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=8/8.0 grpA=8/8.0 spanA=60/7.5 cap_bad=0
+  kblock        B=32 s=16: passes=    4 cost=     4.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=4/4.0 grpA=4/4.0 spanA=60/15.0 cap_bad=0
+  kblock        B=64 s=16: passes=    2 cost=     2.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=60/30.0 cap_bad=0
+  kblock        B= 2 s=16: passes=   64 cost=    64.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=64/64.0 grpA=64/64.0 spanA=60/0.9 cap_bad=0
+  kblock        B= 1 s=16: passes=  128 cost=   128.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/128.0 grpA=128/128.0 spanA=0/0.0 cap_bad=0
+  group_global  global D= 4 s=16: passes=    4 cost=     4.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=4/4.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D= 5 s=16: passes=    4 cost=     4.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=4/4.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D= 8 s=17: passes=    4 cost=     4.25 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=4/4.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D= 8 s=16: passes=    4 cost=     4.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=4/4.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D=12 s=18: passes=    3 cost=     3.38 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=3/3.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D=12 s=16: passes=    3 cost=     3.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=3/3.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D=16 s=19: passes=    3 cost=     3.56 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=3/3.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D=16 s=16: passes=    3 cost=     3.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=3/3.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D= 4 s=16: passes=    4 cost=     4.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=4/4.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D= 5 s=16: passes=    4 cost=     4.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=4/4.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D= 8 s=17: passes=    4 cost=     4.25 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=4/4.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D= 8 s=16: passes=    4 cost=     4.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=4/4.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D=12 s=18: passes=    3 cost=     3.38 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=3/3.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D=12 s=16: passes=    3 cost=     3.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=3/3.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D=16 s=19: passes=    3 cost=     3.56 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=3/3.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D=16 s=16: passes=    3 cost=     3.00 err/tol= 5.96e-08 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=3/3.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+
+== case wide1000
+  baseline      s=14: passes=    1 cost=     0.88 err/tol= 3.63e+75 bnd/tol= 4.43e+77 over=14/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=997/982.0 cap_bad=0
+  baseline      s=15: passes=    1 cost=     0.94 err/tol= 2.27e+74 bnd/tol= 2.77e+76 over=14/16 bnd_over=15 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=997/982.0 cap_bad=0
+  baseline      s=16: passes=    1 cost=     1.00 err/tol= 1.42e+73 bnd/tol= 1.72e+75 over=14/16 bnd_over=14 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=997/982.0 cap_bad=0
+  baseline      s=17: passes=    1 cost=     1.06 err/tol= 1.77e+72 bnd/tol= 2.13e+74 over=14/16 bnd_over=14 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=997/982.0 cap_bad=0
+  baseline      s=18: passes=    1 cost=     1.12 err/tol= 1.11e+71 bnd/tol= 1.33e+73 over=14/16 bnd_over=14 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=997/982.0 cap_bad=0
+  baseline      s=19: passes=    1 cost=     1.19 err/tol= 6.93e+69 bnd/tol= 8.25e+71 over=12/16 bnd_over=14 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=997/982.0 cap_bad=0
+  baseline      s=20: passes=    1 cost=     1.25 err/tol= 4.33e+68 bnd/tol= 5.15e+70 over=12/16 bnd_over=14 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=997/982.0 cap_bad=0
+  baseline      s=21: passes=    1 cost=     1.31 err/tol= 5.41e+67 bnd/tol= 6.44e+69 over=11/16 bnd_over=13 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=997/982.0 cap_bad=0
+  baseline      s=22: passes=    1 cost=     1.38 err/tol= 3.38e+66 bnd/tol= 4.02e+68 over=11/16 bnd_over=12 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=997/982.0 cap_bad=0
+  baseline      s=24: passes=    1 cost=     1.50 err/tol= 2.64e+64 bnd/tol= 3.13e+66 over=11/16 bnd_over=11 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=997/982.0 cap_bad=0
+  baseline      s=28: passes=    1 cost=     1.75 err/tol= 8.07e+59 bnd/tol= 9.32e+61 over=11/16 bnd_over=11 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=997/982.0 cap_bad=0
+  baseline      s=32: passes=    1 cost=     2.00 err/tol= 9.85e+55 bnd/tol= 1.13e+58 over=11/16 bnd_over=11 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=997/982.0 cap_bad=0
+  baseline      s=36: passes=    1 cost=     2.25 err/tol=  1.2e+52 bnd/tol= 1.36e+54 over= 9/16 bnd_over=10 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=997/982.0 cap_bad=0
+  baseline      s=40: passes=    1 cost=     2.50 err/tol= 1.47e+48 bnd/tol= 1.64e+50 over= 9/16 bnd_over= 9 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=997/982.0 cap_bad=0
+  baseline      s=44: passes=    1 cost=     2.75 err/tol= 3.58e+44 bnd/tol= 3.91e+46 over= 7/16 bnd_over= 8 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=997/982.0 cap_bad=0
+  baseline      s=49: passes=    1 cost=     3.06 err/tol= 4.37e+40 bnd/tol= 4.74e+42 over= 7/16 bnd_over= 7 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=997/982.0 cap_bad=0
+  kblock        B= 4 s=16: passes=   32 cost=    32.00 err/tol= 2.34e+49 bnd/tol= 2.57e+62 over= 9/16 bnd_over=11 pairs(max/avg)=32/32.0 grpA=32/32.0 spanA=981/600.0 cap_bad=0
+  kblock        B= 8 s=16: passes=   16 cost=    16.00 err/tol= 3.14e+57 bnd/tol= 6.69e+62 over=11/16 bnd_over=12 pairs(max/avg)=16/16.0 grpA=16/16.0 spanA=981/783.1 cap_bad=0
+  kblock        B=16 s=16: passes=    8 cost=     8.00 err/tol= 1.73e+69 bnd/tol= 2.33e+70 over=12/16 bnd_over=12 pairs(max/avg)=8/8.0 grpA=8/8.0 spanA=981/897.6 cap_bad=0
+  kblock        B=32 s=16: passes=    4 cost=     4.00 err/tol= 1.12e+71 bnd/tol=  3.3e+72 over=12/16 bnd_over=12 pairs(max/avg)=4/4.0 grpA=4/4.0 spanA=981/941.4 cap_bad=0
+  kblock        B=64 s=16: passes=    2 cost=     2.00 err/tol= 1.12e+71 bnd/tol= 6.72e+72 over=12/16 bnd_over=14 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=997/964.6 cap_bad=0
+  kblock        B= 2 s=16: passes=   64 cost=    64.00 err/tol= 4.15e+34 bnd/tol= 4.15e+34 over= 4/16 bnd_over= 7 pairs(max/avg)=64/64.0 grpA=64/64.0 spanA=931/338.8 cap_bad=0
+  kblock        B= 1 s=16: passes=  128 cost=   128.00 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/128.0 grpA=128/128.0 spanA=0/0.0 cap_bad=0
+  group_global  global D= 4 s=16: passes= 1998 cost=  1998.00 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/127.8 grpA=109/101.5 spanA=3/0.3 cap_bad=0
+  group_global  global D= 5 s=16: passes= 1940 cost=  1940.00 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/127.7 grpA=102/94.8 spanA=4/0.5 cap_bad=0
+  group_global  global D= 8 s=17: passes= 1872 cost=  1989.00 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/127.5 grpA=84/79.2 spanA=7/1.4 cap_bad=0
+  group_global  global D= 8 s=16: passes= 1872 cost=  1872.00 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/127.5 grpA=84/79.2 spanA=7/1.4 cap_bad=0
+  group_global  global D=12 s=18: passes= 1717 cost=  1931.62 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/126.9 grpA=68/65.0 spanA=11/2.9 cap_bad=0
+  group_global  global D=12 s=16: passes= 1717 cost=  1717.00 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/126.9 grpA=68/65.0 spanA=11/2.9 cap_bad=0
+  group_global  global D=16 s=19: passes= 1541 cost=  1829.94 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/125.8 grpA=57/54.0 spanA=15/5.2 cap_bad=0
+  group_global  global D=16 s=16: passes= 1541 cost=  1541.00 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/125.8 grpA=57/54.0 spanA=15/5.2 cap_bad=0
+  group_sorted  sorted D= 4 s=16: passes= 1805 cost=  1805.00 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/127.8 grpA=96/89.0 spanA=3/0.7 cap_bad=0
+  group_sorted  sorted D= 5 s=16: passes= 1761 cost=  1761.00 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/127.6 grpA=86/80.5 spanA=4/1.1 cap_bad=0
+  group_sorted  sorted D= 8 s=17: passes= 1657 cost=  1760.56 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/127.2 grpA=68/64.8 spanA=7/2.7 cap_bad=0
+  group_sorted  sorted D= 8 s=16: passes= 1657 cost=  1657.00 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/127.2 grpA=68/64.8 spanA=7/2.7 cap_bad=0
+  group_sorted  sorted D=12 s=18: passes= 1476 cost=  1660.50 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=127/125.4 grpA=55/52.0 spanA=11/5.2 cap_bad=0
+  group_sorted  sorted D=12 s=16: passes= 1476 cost=  1476.00 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=127/125.4 grpA=55/52.0 spanA=11/5.2 cap_bad=0
+  group_sorted  sorted D=16 s=19: passes= 1251 cost=  1485.56 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/124.7 grpA=47/43.8 spanA=15/8.4 cap_bad=0
+  group_sorted  sorted D=16 s=16: passes= 1251 cost=  1251.00 err/tol= 0.000244 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/124.7 grpA=47/43.8 spanA=15/8.4 cap_bad=0
+
+== case cancel
+  baseline      s=14: passes=    1 cost=     0.88 err/tol= 1.42e+03 bnd/tol= 1.42e+03 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=20/20.0 cap_bad=0
+  baseline      s=15: passes=    1 cost=     0.94 err/tol=       89 bnd/tol=     89.1 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=20/20.0 cap_bad=0
+  baseline      s=16: passes=    1 cost=     1.00 err/tol=     5.56 bnd/tol=     5.58 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=20/20.0 cap_bad=0
+  baseline      s=17: passes=    1 cost=     1.06 err/tol=    0.346 bnd/tol=    0.362 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=20/20.0 cap_bad=0
+  baseline      s=18: passes=    1 cost=     1.12 err/tol=   0.0204 bnd/tol=    0.036 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=20/20.0 cap_bad=0
+  baseline      s=19: passes=    1 cost=     1.19 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=20/20.0 cap_bad=0
+  baseline      s=20: passes=    1 cost=     1.25 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=20/20.0 cap_bad=0
+  baseline      s=21: passes=    1 cost=     1.31 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=20/20.0 cap_bad=0
+  baseline      s=22: passes=    1 cost=     1.38 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=20/20.0 cap_bad=0
+  baseline      s=24: passes=    1 cost=     1.50 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=20/20.0 cap_bad=0
+  baseline      s=28: passes=    1 cost=     1.75 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=20/20.0 cap_bad=0
+  baseline      s=32: passes=    1 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=20/20.0 cap_bad=0
+  baseline      s=36: passes=    1 cost=     2.25 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=20/20.0 cap_bad=0
+  baseline      s=40: passes=    1 cost=     2.50 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=20/20.0 cap_bad=0
+  baseline      s=44: passes=    1 cost=     2.75 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=20/20.0 cap_bad=0
+  baseline      s=49: passes=    1 cost=     3.06 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=20/20.0 cap_bad=0
+  kblock        B= 4 s=16: passes=   32 cost=    32.00 err/tol=     5.56 bnd/tol=     5.58 over=16/16 bnd_over=16 pairs(max/avg)=32/32.0 grpA=32/32.0 spanA=20/20.0 cap_bad=0
+  kblock        B= 8 s=16: passes=   16 cost=    16.00 err/tol=     5.56 bnd/tol=     5.58 over=16/16 bnd_over=16 pairs(max/avg)=16/16.0 grpA=16/16.0 spanA=20/20.0 cap_bad=0
+  kblock        B=16 s=16: passes=    8 cost=     8.00 err/tol=     5.56 bnd/tol=     5.58 over=16/16 bnd_over=16 pairs(max/avg)=8/8.0 grpA=8/8.0 spanA=20/20.0 cap_bad=0
+  kblock        B=32 s=16: passes=    4 cost=     4.00 err/tol=     5.56 bnd/tol=     5.58 over=16/16 bnd_over=16 pairs(max/avg)=4/4.0 grpA=4/4.0 spanA=20/20.0 cap_bad=0
+  kblock        B=64 s=16: passes=    2 cost=     2.00 err/tol=     5.56 bnd/tol=     5.58 over=16/16 bnd_over=16 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=20/20.0 cap_bad=0
+  kblock        B= 2 s=16: passes=   64 cost=    64.00 err/tol=     5.56 bnd/tol=     5.58 over=16/16 bnd_over=16 pairs(max/avg)=64/64.0 grpA=64/64.0 spanA=20/20.0 cap_bad=0
+  kblock        B= 1 s=16: passes=  128 cost=   128.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/128.0 grpA=128/128.0 spanA=0/0.0 cap_bad=0
+  group_global  global D= 4 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D= 5 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D= 8 s=17: passes=    2 cost=     2.12 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D= 8 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D=12 s=18: passes=    2 cost=     2.25 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D=12 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D=16 s=19: passes=    2 cost=     2.38 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D=16 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D= 4 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D= 5 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D= 8 s=17: passes=    2 cost=     2.12 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D= 8 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D=12 s=18: passes=    2 cost=     2.25 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D=12 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D=16 s=19: passes=    2 cost=     2.38 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D=16 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+
+== case hpc_lognormal
+  baseline      s=14: passes=    1 cost=     0.88 err/tol= 3.09e+24 bnd/tol= 1.06e+27 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=195/153.0 cap_bad=0
+  baseline      s=15: passes=    1 cost=     0.94 err/tol= 3.92e+23 bnd/tol=  8.5e+25 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=195/153.0 cap_bad=0
+  baseline      s=16: passes=    1 cost=     1.00 err/tol= 2.45e+22 bnd/tol= 5.16e+24 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=195/153.0 cap_bad=0
+  baseline      s=17: passes=    1 cost=     1.06 err/tol= 1.51e+21 bnd/tol=  4.8e+23 over=15/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=195/153.0 cap_bad=0
+  baseline      s=18: passes=    1 cost=     1.12 err/tol= 9.43e+19 bnd/tol= 2.81e+22 over=13/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=195/153.0 cap_bad=0
+  baseline      s=19: passes=    1 cost=     1.19 err/tol=  1.2e+19 bnd/tol= 2.07e+21 over=13/16 bnd_over=15 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=195/153.0 cap_bad=0
+  baseline      s=20: passes=    1 cost=     1.25 err/tol= 7.48e+17 bnd/tol= 1.22e+20 over=11/16 bnd_over=15 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=195/153.0 cap_bad=0
+  baseline      s=21: passes=    1 cost=     1.31 err/tol=  4.6e+16 bnd/tol= 1.12e+19 over=10/16 bnd_over=13 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=195/153.0 cap_bad=0
+  baseline      s=22: passes=    1 cost=     1.38 err/tol= 2.83e+15 bnd/tol= 6.27e+17 over= 9/16 bnd_over=11 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=195/153.0 cap_bad=0
+  baseline      s=24: passes=    1 cost=     1.50 err/tol= 1.43e+07 bnd/tol= 4.16e+15 over= 5/16 bnd_over= 9 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=195/153.0 cap_bad=0
+  baseline      s=28: passes=    1 cost=     1.75 err/tol= 1.39e+09 bnd/tol= 1.02e+11 over= 3/16 bnd_over= 4 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=195/153.0 cap_bad=0
+  baseline      s=32: passes=    1 cost=     2.00 err/tol= 8.64e+04 bnd/tol= 5.53e+06 over= 1/16 bnd_over= 3 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=195/153.0 cap_bad=0
+  baseline      s=36: passes=    1 cost=     2.25 err/tol=   0.0039 bnd/tol=      361 over= 0/16 bnd_over= 1 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=195/153.0 cap_bad=0
+  baseline      s=40: passes=    1 cost=     2.50 err/tol=   0.0039 bnd/tol=   0.0441 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=195/153.0 cap_bad=0
+  baseline      s=44: passes=    1 cost=     2.75 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=195/153.0 cap_bad=0
+  baseline      s=49: passes=    1 cost=     3.06 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=195/153.0 cap_bad=0
+  kblock        B= 4 s=16: passes=   32 cost=    32.00 err/tol= 5.49e+15 bnd/tol= 1.38e+16 over= 9/16 bnd_over=10 pairs(max/avg)=32/32.0 grpA=32/32.0 spanA=144/61.5 cap_bad=0
+  kblock        B= 8 s=16: passes=   16 cost=    16.00 err/tol= 5.49e+15 bnd/tol= 2.76e+16 over=12/16 bnd_over=13 pairs(max/avg)=16/16.0 grpA=16/16.0 spanA=169/87.5 cap_bad=0
+  kblock        B=16 s=16: passes=    8 cost=     8.00 err/tol= 5.49e+15 bnd/tol= 3.24e+23 over=13/16 bnd_over=13 pairs(max/avg)=8/8.0 grpA=8/8.0 spanA=169/110.1 cap_bad=0
+  kblock        B=32 s=16: passes=    4 cost=     4.00 err/tol= 5.49e+15 bnd/tol= 6.15e+23 over=13/16 bnd_over=14 pairs(max/avg)=4/4.0 grpA=4/4.0 spanA=169/126.6 cap_bad=0
+  kblock        B=64 s=16: passes=    2 cost=     2.00 err/tol= 3.89e+20 bnd/tol= 1.26e+24 over=14/16 bnd_over=14 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=169/137.9 cap_bad=0
+  kblock        B= 2 s=16: passes=   64 cost=    64.00 err/tol= 5.39e+12 bnd/tol= 5.39e+12 over= 8/16 bnd_over= 8 pairs(max/avg)=64/64.0 grpA=64/64.0 spanA=108/34.5 cap_bad=0
+  kblock        B= 1 s=16: passes=  128 cost=   128.00 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/128.0 grpA=128/128.0 spanA=0/0.0 cap_bad=0
+  group_global  global D= 4 s=16: passes=  790 cost=   790.00 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=122/117.0 grpA=36/33.2 spanA=3/1.7 cap_bad=0
+  group_global  global D= 5 s=16: passes=  605 cost=   605.00 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=116/110.2 grpA=30/27.8 spanA=4/2.4 cap_bad=0
+  group_global  global D= 8 s=17: passes=  321 cost=   341.06 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=98/91.7 grpA=22/19.2 spanA=7/4.4 cap_bad=0
+  group_global  global D= 8 s=16: passes=  321 cost=   321.00 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=98/91.7 grpA=22/19.2 spanA=7/4.4 cap_bad=0
+  group_global  global D=12 s=18: passes=  172 cost=   193.50 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=74/69.2 grpA=16/13.5 spanA=11/7.5 cap_bad=0
+  group_global  global D=12 s=16: passes=  172 cost=   172.00 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=74/69.2 grpA=16/13.5 spanA=11/7.5 cap_bad=0
+  group_global  global D=16 s=19: passes=  112 cost=   133.00 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=56/51.3 grpA=13/10.2 spanA=15/10.8 cap_bad=0
+  group_global  global D=16 s=16: passes=  112 cost=   112.00 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=56/51.3 grpA=13/10.2 spanA=15/10.8 cap_bad=0
+  group_sorted  sorted D= 4 s=16: passes=  671 cost=   671.00 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=122/115.2 grpA=31/29.5 spanA=3/2.1 cap_bad=0
+  group_sorted  sorted D= 5 s=16: passes=  506 cost=   506.00 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=115/110.1 grpA=26/24.5 spanA=4/3.0 cap_bad=0
+  group_sorted  sorted D= 8 s=17: passes=  252 cost=   267.75 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=99/90.7 grpA=19/16.8 spanA=7/5.4 cap_bad=0
+  group_sorted  sorted D= 8 s=16: passes=  252 cost=   252.00 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=99/90.7 grpA=19/16.8 spanA=7/5.4 cap_bad=0
+  group_sorted  sorted D=12 s=18: passes=  139 cost=   156.38 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=73/67.6 grpA=13/11.8 spanA=11/9.0 cap_bad=0
+  group_sorted  sorted D=12 s=16: passes=  139 cost=   139.00 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=73/67.6 grpA=13/11.8 spanA=11/9.0 cap_bad=0
+  group_sorted  sorted D=16 s=19: passes=   88 cost=   104.50 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=54/49.6 grpA=10/9.2 spanA=15/12.4 cap_bad=0
+  group_sorted  sorted D=16 s=16: passes=   88 cost=    88.00 err/tol=   0.0039 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=54/49.6 grpA=10/9.2 spanA=15/12.4 cap_bad=0
+
+== case illcond
+  baseline      s=14: passes=    1 cost=     0.88 err/tol=1.02e+149 bnd/tol=6.55e+150 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=500/500.0 cap_bad=0
+  baseline      s=15: passes=    1 cost=     0.94 err/tol=6.39e+147 bnd/tol=4.09e+149 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=500/500.0 cap_bad=0
+  baseline      s=16: passes=    1 cost=     1.00 err/tol=   4e+146 bnd/tol=2.56e+148 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=500/500.0 cap_bad=0
+  baseline      s=17: passes=    1 cost=     1.06 err/tol=4.99e+145 bnd/tol= 3.2e+147 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=500/500.0 cap_bad=0
+  baseline      s=18: passes=    1 cost=     1.12 err/tol=3.12e+144 bnd/tol=   2e+146 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=500/500.0 cap_bad=0
+  baseline      s=19: passes=    1 cost=     1.19 err/tol=1.95e+143 bnd/tol=1.25e+145 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=500/500.0 cap_bad=0
+  baseline      s=20: passes=    1 cost=     1.25 err/tol=1.22e+142 bnd/tol= 7.8e+143 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=500/500.0 cap_bad=0
+  baseline      s=21: passes=    1 cost=     1.31 err/tol=1.52e+141 bnd/tol=9.76e+142 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=500/500.0 cap_bad=0
+  baseline      s=22: passes=    1 cost=     1.38 err/tol=9.53e+139 bnd/tol= 6.1e+141 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=500/500.0 cap_bad=0
+  baseline      s=24: passes=    1 cost=     1.50 err/tol=7.44e+137 bnd/tol=4.76e+139 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=500/500.0 cap_bad=0
+  baseline      s=28: passes=    1 cost=     1.75 err/tol=2.27e+133 bnd/tol=1.45e+135 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=500/500.0 cap_bad=0
+  baseline      s=32: passes=    1 cost=     2.00 err/tol=2.77e+129 bnd/tol=1.77e+131 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=500/500.0 cap_bad=0
+  baseline      s=36: passes=    1 cost=     2.25 err/tol=3.38e+125 bnd/tol=2.17e+127 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=500/500.0 cap_bad=0
+  baseline      s=40: passes=    1 cost=     2.50 err/tol=4.13e+121 bnd/tol=2.64e+123 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=500/500.0 cap_bad=0
+  baseline      s=44: passes=    1 cost=     2.75 err/tol=1.01e+118 bnd/tol=6.46e+119 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=500/500.0 cap_bad=0
+  baseline      s=49: passes=    1 cost=     3.06 err/tol=1.23e+114 bnd/tol=7.88e+115 over=16/16 bnd_over=16 pairs(max/avg)=1/1.0 grpA=1/1.0 spanA=500/500.0 cap_bad=0
+  kblock        B= 4 s=16: passes=   32 cost=    32.00 err/tol=9.99e+145 bnd/tol=   2e+146 over=16/16 bnd_over=16 pairs(max/avg)=32/32.0 grpA=32/32.0 spanA=500/500.0 cap_bad=0
+  kblock        B= 8 s=16: passes=   16 cost=    16.00 err/tol=9.99e+145 bnd/tol=   4e+146 over=16/16 bnd_over=16 pairs(max/avg)=16/16.0 grpA=16/16.0 spanA=500/500.0 cap_bad=0
+  kblock        B=16 s=16: passes=    8 cost=     8.00 err/tol=   2e+146 bnd/tol= 1.6e+147 over=16/16 bnd_over=16 pairs(max/avg)=8/8.0 grpA=8/8.0 spanA=500/500.0 cap_bad=0
+  kblock        B=32 s=16: passes=    4 cost=     4.00 err/tol=   2e+146 bnd/tol= 3.2e+147 over=16/16 bnd_over=16 pairs(max/avg)=4/4.0 grpA=4/4.0 spanA=500/500.0 cap_bad=0
+  kblock        B=64 s=16: passes=    2 cost=     2.00 err/tol=   4e+146 bnd/tol=1.28e+148 over=16/16 bnd_over=16 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=500/500.0 cap_bad=0
+  kblock        B= 2 s=16: passes=   64 cost=    64.00 err/tol=4.99e+145 bnd/tol=4.99e+145 over=16/16 bnd_over=16 pairs(max/avg)=64/64.0 grpA=64/64.0 spanA=500/500.0 cap_bad=0
+  kblock        B= 1 s=16: passes=  128 cost=   128.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=128/128.0 grpA=128/128.0 spanA=0/0.0 cap_bad=0
+  group_global  global D= 4 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D= 5 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D= 8 s=17: passes=    2 cost=     2.12 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D= 8 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D=12 s=18: passes=    2 cost=     2.25 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D=12 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D=16 s=19: passes=    2 cost=     2.38 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_global  global D=16 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D= 4 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D= 5 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D= 8 s=17: passes=    2 cost=     2.12 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D= 8 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D=12 s=18: passes=    2 cost=     2.25 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D=12 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D=16 s=19: passes=    2 cost=     2.38 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+  group_sorted  sorted D=16 s=16: passes=    2 cost=     2.00 err/tol=        0 bnd/tol=   0.0156 over= 0/16 bnd_over= 0 pairs(max/avg)=2/2.0 grpA=2/2.0 spanA=0/0.0 cap_bad=0
+

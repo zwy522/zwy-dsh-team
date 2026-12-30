@@ -1,0 +1,201 @@
+=== preliminary study: independent re-derivation ===
+[PASS] prelim baseline normal (own err/tol == log, bits == ref): own max err/tol=0.00309 over=0/4; log 0.00309 0/4; bits_vs_ref=OK
+[PASS] prelim baseline wide60 (own err/tol == log, bits == ref): own max err/tol=5.96e-08 over=0/4; log 5.96e-08 0/4; bits_vs_ref=OK
+[PASS] prelim baseline wide1000 (own err/tol == log, bits == ref): own max err/tol=4.34e+25 over=4/4; log 4.34e+25 4/4; bits_vs_ref=OK
+[PASS] prelim baseline cancel (own err/tol == log, bits == ref): own max err/tol=5.56 over=4/4; log 5.56 4/4; bits_vs_ref=OK
+[PASS] prelim baseline hpc_lognormal (own err/tol == log, bits == ref): own max err/tol=4.08e+15 over=4/4; log 4.08e+15 4/4; bits_vs_ref=OK
+[PASS] prelim baseline illcond (own err/tol == log, bits == ref): own max err/tol=4e+146 over=4/4; log 4e+146 4/4; bits_vs_ref=OK
+[PASS] prelim K-block normal B=64: own passes=2 over=0/4 max err/tol=0.00309; log 2 0/4 0.00309
+[PASS] prelim K-block normal B=32: own passes=4 over=0/4 max err/tol=0.00309; log 4 0/4 0.00309
+[PASS] prelim K-block normal B=16: own passes=8 over=0/4 max err/tol=0.00309; log 8 0/4 0.00309
+[PASS] prelim K-block normal B=8: own passes=16 over=0/4 max err/tol=0.00309; log 16 0/4 0.00309
+[PASS] prelim K-block normal B=4: own passes=32 over=0/4 max err/tol=0.00309; log 32 0/4 0.00309
+[PASS] prelim K-block normal B=2: own passes=64 over=0/4 max err/tol=0.00309; log 64 0/4 0.00309
+[PASS] prelim K-block normal B=1: own passes=128 over=0/4 max err/tol=0.00309; log 128 0/4 0.00309
+[PASS] prelim K-block wide60 B=64: own passes=2 over=0/4 max err/tol=5.96e-08; log 2 0/4 5.96e-08
+[PASS] prelim K-block wide60 B=32: own passes=4 over=0/4 max err/tol=5.96e-08; log 4 0/4 5.96e-08
+[PASS] prelim K-block wide60 B=16: own passes=8 over=0/4 max err/tol=5.96e-08; log 8 0/4 5.96e-08
+[PASS] prelim K-block wide60 B=8: own passes=16 over=0/4 max err/tol=5.96e-08; log 16 0/4 5.96e-08
+[PASS] prelim K-block wide60 B=4: own passes=32 over=0/4 max err/tol=5.96e-08; log 32 0/4 5.96e-08
+[PASS] prelim K-block wide60 B=2: own passes=64 over=0/4 max err/tol=5.96e-08; log 64 0/4 5.96e-08
+[PASS] prelim K-block wide60 B=1: own passes=128 over=0/4 max err/tol=5.96e-08; log 128 0/4 5.96e-08
+[PASS] prelim K-block wide1000 B=64: own passes=2 over=4/4 max err/tol=3.85e+25; log 2 4/4 3.85e+25
+[PASS] prelim K-block wide1000 B=32: own passes=4 over=4/4 max err/tol=3.85e+25; log 4 4/4 3.85e+25
+[PASS] prelim K-block wide1000 B=16: own passes=8 over=4/4 max err/tol=3.6e+16; log 8 4/4 3.6e+16
+[PASS] prelim K-block wide1000 B=8: own passes=16 over=4/4 max err/tol=7.21e+16; log 16 4/4 7.21e+16
+[PASS] prelim K-block wide1000 B=4: own passes=32 over=0/4 max err/tol=1.86e-09; log 32 0/4 1.86e-09
+[PASS] prelim K-block wide1000 B=2: own passes=64 over=0/4 max err/tol=1.86e-09; log 64 0/4 1.86e-09
+[PASS] prelim K-block wide1000 B=1: own passes=128 over=0/4 max err/tol=1.86e-09; log 128 0/4 1.86e-09
+[PASS] prelim K-block cancel B=64: own passes=2 over=4/4 max err/tol=5.56; log 2 4/4 5.56
+[PASS] prelim K-block cancel B=32: own passes=4 over=4/4 max err/tol=5.56; log 4 4/4 5.56
+[PASS] prelim K-block cancel B=16: own passes=8 over=4/4 max err/tol=5.56; log 8 4/4 5.56
+[PASS] prelim K-block cancel B=8: own passes=16 over=4/4 max err/tol=5.56; log 16 4/4 5.56
+[PASS] prelim K-block cancel B=4: own passes=32 over=4/4 max err/tol=5.56; log 32 4/4 5.56
+[PASS] prelim K-block cancel B=2: own passes=64 over=4/4 max err/tol=5.56; log 64 4/4 5.56
+[PASS] prelim K-block cancel B=1: own passes=128 over=0/4 max err/tol=0; log 128 0/4 0
+[PASS] prelim K-block hpc_lognormal B=64: own passes=2 over=4/4 max err/tol=2.25e+15; log 2 4/4 2.25e+15
+[PASS] prelim K-block hpc_lognormal B=32: own passes=4 over=4/4 max err/tol=2.25e+15; log 4 4/4 2.25e+15
+[PASS] prelim K-block hpc_lognormal B=16: own passes=8 over=4/4 max err/tol=2.25e+15; log 8 4/4 2.25e+15
+[PASS] prelim K-block hpc_lognormal B=8: own passes=16 over=3/4 max err/tol=2.25e+15; log 16 3/4 2.25e+15
+[PASS] prelim K-block hpc_lognormal B=4: own passes=32 over=2/4 max err/tol=1.61e+04; log 32 2/4 1.61e+04
+[PASS] prelim K-block hpc_lognormal B=2: own passes=64 over=2/4 max err/tol=1.61e+04; log 64 2/4 1.61e+04
+[PASS] prelim K-block hpc_lognormal B=1: own passes=128 over=0/4 max err/tol=0.00684; log 128 0/4 0.00684
+[PASS] prelim K-block illcond B=64: own passes=2 over=4/4 max err/tol=4e+146; log 2 4/4 4e+146
+[PASS] prelim K-block illcond B=32: own passes=4 over=4/4 max err/tol=2e+146; log 4 4/4 2e+146
+[PASS] prelim K-block illcond B=16: own passes=8 over=4/4 max err/tol=2e+146; log 8 4/4 2e+146
+[PASS] prelim K-block illcond B=8: own passes=16 over=4/4 max err/tol=9.99e+145; log 16 4/4 9.99e+145
+[PASS] prelim K-block illcond B=4: own passes=32 over=4/4 max err/tol=9.99e+145; log 32 4/4 9.99e+145
+[PASS] prelim K-block illcond B=2: own passes=64 over=4/4 max err/tol=4.99e+145; log 64 4/4 4.99e+145
+[PASS] prelim K-block illcond B=1: own passes=128 over=0/4 max err/tol=0; log 128 0/4 0
+[PASS] prelim strata normal W=4: own pairs=75 err/tol=0.0012 bnd/tol=0.016; log 75 0.0012 0.016
+[PASS] prelim strata normal W=8: own pairs=34 err/tol=0.0012 bnd/tol=0.016; log 34 0.0012 0.016
+[PASS] prelim strata normal W=16: own pairs=16 err/tol=0.0012 bnd/tol=0.016; log 16 0.0012 0.016
+[PASS] prelim strata normal W=32: own pairs=4 err/tol=0.0012 bnd/tol=0.023; log 4 0.0012 0.023
+[PASS] prelim strata wide60 W=4: own pairs=4 err/tol=6e-08 bnd/tol=0.016; log 4 6e-08 0.016
+[PASS] prelim strata wide60 W=8: own pairs=4 err/tol=6e-08 bnd/tol=0.016; log 4 6e-08 0.016
+[PASS] prelim strata wide60 W=16: own pairs=3 err/tol=6e-08 bnd/tol=0.016; log 3 6e-08 0.016
+[PASS] prelim strata wide60 W=32: own pairs=2 err/tol=6e-08 bnd/tol=0.016; log 2 6e-08 0.016
+[PASS] prelim strata wide1000 W=4: own pairs=128 err/tol=1.9e-09 bnd/tol=0.016; log 128 1.9e-09 0.016
+[PASS] prelim strata wide1000 W=8: own pairs=128 err/tol=1.9e-09 bnd/tol=0.016; log 128 1.9e-09 0.016
+[PASS] prelim strata wide1000 W=16: own pairs=123 err/tol=1.9e-09 bnd/tol=0.016; log 123 1.9e-09 0.016
+[PASS] prelim strata wide1000 W=32: own pairs=116 err/tol=1.9e-09 bnd/tol=0.016; log 116 1.9e-09 0.016
+[PASS] prelim strata cancel W=4: own pairs=2 err/tol=0 bnd/tol=0.016; log 2 0 0.016
+[PASS] prelim strata cancel W=8: own pairs=2 err/tol=0 bnd/tol=0.016; log 2 0 0.016
+[PASS] prelim strata cancel W=16: own pairs=2 err/tol=0 bnd/tol=0.016; log 2 0 0.016
+[PASS] prelim strata cancel W=32: own pairs=2 err/tol=0 bnd/tol=0.016; log 2 0 0.016
+[PASS] prelim strata hpc_lognormal W=4: own pairs=116 err/tol=0.0059 bnd/tol=0.016; log 116 0.0059 0.016
+[PASS] prelim strata hpc_lognormal W=8: own pairs=91 err/tol=0.0059 bnd/tol=0.016; log 91 0.0059 0.016
+[PASS] prelim strata hpc_lognormal W=16: own pairs=51 err/tol=0.0059 bnd/tol=0.016; log 51 0.0059 0.016
+[PASS] prelim strata hpc_lognormal W=32: own pairs=22 err/tol=0.0059 bnd/tol=0.016; log 22 0.0059 0.016
+[PASS] prelim strata illcond W=4: own pairs=2 err/tol=0 bnd/tol=0.016; log 2 0 0.016
+[PASS] prelim strata illcond W=8: own pairs=2 err/tol=0 bnd/tol=0.016; log 2 0 0.016
+[PASS] prelim strata illcond W=16: own pairs=2 err/tol=0 bnd/tol=0.016; log 2 0 0.016
+[PASS] prelim strata illcond W=32: own pairs=2 err/tol=0 bnd/tol=0.016; log 2 0 0.016
+[PASS] prelim baseline failure claim: baseline over_tol from log/own arithmetic: {'normal': '0/4', 'wide60': '0/4', 'wide1000': '4/4', 'cancel': '4/4', 'hpc_lognormal': '4/4', 'illcond': '4/4'}
+[PASS] prelim block-threshold claims (wide1000 B=4; cancel/hpc B=1): wide1000 B=8 4/4 -> B=4 0/4; cancel B=2 4/4 -> B=1 0/4; hpc B=2 2/4 -> B=1 0/4
+[PASS] prelim strata W=32 claims (pairs 4/2/116/2/22/2, bnd/tol<=0.023): pairs={'normal': 4, 'wide60': 2, 'wide1000': 116, 'cancel': 2, 'hpc_lognormal': 22, 'illcond': 2}; bnd/tol W=32 values=['0.023', '0.016', '0.016', '0.016', '0.016', '0.016']
+=== round-2 simulator: independent verification ===
+worktree: /home/oem/src/ozcore-gemmini-wide-dyn
+git HEAD: feb281723ceeb21739e7e85e029fea6cbdd9218c; simulator sha256: 081690d0204fd7760d82946baa6a0e54ca5be62b61b35ff677448624e7619835
+commands used:
+  python3 sw/fp64/wide_dyn_verify.py --round2 --extra --out docs/fp64_results/round2_verify.log
+  python3 sw/fp64/fp64_wide_dyn_round2.py --tile 4 --outdir /tmp/<clean_t4>
+  python3 sw/fp64/fp64_wide_dyn_round2.py --tile 4 --extended --outdir /tmp/<clean_t4_ext>
+  python3 sw/fp64/fp64_wide_dynamic_study.py   # preliminary reproduction
+
+--- 0. independent reference primitives (cross-checked vs ozcore_fp64_ref/proto) ---
+[PASS] own FP64 decode == reference on 399 random finite patterns
+[PASS] own RN-even conversion == reference on 1000 values (random, ties, subnormal ties)
+[PASS] own tight scaler == reference (mu/q/lambda/residual) on 80 random vectors, s=14..49
+[PASS] own CRT reconstruction == reference (and exact under 2|C|<P) on 40 random dots
+[PASS] own gamma(K) == reference for K=1,8,16,128,256
+
+--- 1. scenario generation, plans, headroom, sweep config ---
+[PASS] independent generator == simulator for default/extended tiles, K=16/256, other RNG draws: M4K128=6:True M4K128ext=10:True M2K128=6:True M2K128ext=10:True M4K16=6:True M4K256ext=10:True
+[PASS] M=N=2 matrices reproduce preliminary study exactly (RNG discipline)
+[PASS] own extended plan == simulator plan_ext for s=14..49 (P/Pe/M_frac/moduli/weights)
+[PASS] s>16 plan is genuinely extended (P(17) != P(16) != proto.plan(17) alias): P bits: s16=126 s17=133 proto.plan(17)=126
+[PASS] headroom table (K=128, s=14..49) reproduced independently and matches simulator: s14..20=[-1, 2, 6, 10, 14, 17, 21]; bad=[]
+[PASS] s(Delta) mapping equals minimal s with headroom>=Delta (K=128): 4,5->16; 8->17; 12->18; 16->19: {4: 16, 5: 16, 8: 17, 12: 18, 16: 19}
+[PASS] sweep config (with s=16 dedupe for Delta=4,5) matches simulator: 39 configs/case: 39 configs; baseline=16, kblock=7, group=16
+
+--- 2. full sweep, default 6 cases, M=N=4, K=128, seed=20261230 ---
+[PASS] sweep-default t4: 234 method results x outputs match independent reference exactly (err/tol/bound/cap_ok/pairs/passes/cost/group stats): 234 results, 3744 outputs
+[PASS] sweep-default t4 size: 6 cases x 39 configs = 234 rows, 3744 outputs: 234 rows, 3744 outputs
+[PASS] wide1000 t4 headline numbers: baseline s=49 over 7/16 err/tol 4.37e40; kblock B=4 over 9/16 err/tol 2.34e49; sorted D=16 s=16 passes 1251, mean pairs 124.6875, bnd/tol 0.0156, over 0/16
+
+--- 3. full sweep, extended 10 cases incl _rm, M=N=4, K=128, seed=20261230 ---
+[PASS] sweep-extended t4: 390 method results x outputs match independent reference exactly (err/tol/bound/cap_ok/pairs/passes/cost/group stats): 390 results, 6240 outputs
+[PASS] sweep-extended t4 size: 10 cases x 39 configs = 390 rows, 6240 outputs: 390 rows, 6240 outputs
+[PASS] s=16 lossy grouping: certificate never under-bounds (bound>=err) and still certifies on extended draws (no over-tol, no bound-over): 100 rows; worst bnd/tol=0.8497 (wide1000_rm {'delta': 16, 'variant': 'sorted', 's': 16} err/tol=0.8302, over=0); normal D=16 sorted s=16 bnd/tol=0.1331; wide1000_rm sorted D=16 s=16 bnd/tol=0.8497
+  case            base16 base49(bnd) kblock4 kblock1 sortedD16s19
+  normal           0/16   0/16( 0)   0/16   0/16   0/16
+  wide60           0/16   0/16( 0)   0/16   0/16   0/16
+  wide1000        14/16   7/16( 7)   9/16   0/16   0/16
+  cancel          16/16   0/16( 0)  16/16   0/16   0/16
+  hpc_lognormal   16/16   0/16( 0)   9/16   0/16   0/16
+  illcond         16/16  16/16(16)  16/16   0/16   0/16
+  wide60_rm        0/16   0/16( 0)   0/16   0/16   0/16
+  wide1000_rm     15/16   3/16( 3)   6/16   0/16   0/16
+  hpc_rm          14/16   0/16( 0)   6/16   0/16   0/16
+  illcond_rm      16/16  16/16(16)  16/16   0/16   0/16
+[PASS] extended _rm: baseline s=49 still fails wide1000_rm/illcond_rm; kblock B=4 fails wide1000_rm/hpc_rm: wide1000_rm base49 over=3/16; illcond_rm base49 over=16/16; wide1000_rm kB4 over=6/16; hpc_rm kB4 over=6/16
+
+--- 4. lossless configurations => correctly rounded RN-even exact sum ---
+[PASS] grouping with s(Delta) (Delta=4..16, global+sorted, 160 results): all 2560 outputs are RN-even exact: bad=[]
+  sorted D=16 s(Delta):  case          s   passes  over  bnd/tol    exact
+                         normal         19      9   0/16  0.01562  16/16
+                         wide60         19      3   0/16  0.01562  16/16
+                         wide1000       19   1251   0/16  0.01562  16/16
+                         cancel         19      2   0/16  0.01562  16/16
+                         hpc_lognormal  19     88   0/16  0.01562  16/16
+                         illcond        19      2   0/16  0.01562  16/16
+                         wide60_rm      19      3   0/16  0.01562  16/16
+                         wide1000_rm    19   1262   0/16  0.01562  16/16
+                         hpc_rm         19     91   0/16  0.01562  16/16
+                         illcond_rm     19      2   0/16  0.01562  16/16
+  baseline: first s with all 16 outputs RN-even exact / s=49 exact count:
+    normal         first=28  s49_exact=16/16  s49_bnd/tol=0.01562
+    wide60         first=16  s49_exact=16/16  s49_bnd/tol=0.01562
+    wide1000       first=None  s49_exact=9/16  s49_bnd/tol=4.744e+42
+    cancel         first=19  s49_exact=16/16  s49_bnd/tol=0.01562
+    hpc_lognormal  first=None  s49_exact=16/16  s49_bnd/tol=0.01563
+    illcond        first=None  s49_exact=0/16  s49_bnd/tol=7.88e+115
+    wide60_rm      first=32  s49_exact=16/16  s49_bnd/tol=0.01562
+    wide1000_rm    first=None  s49_exact=12/16  s49_bnd/tol=3.892e+32
+    hpc_rm         first=None  s49_exact=16/16  s49_bnd/tol=0.01562
+    illcond_rm     first=None  s49_exact=0/16  s49_bnd/tol=6.395e+115
+[PASS] baseline s=49 is lossless+exact for normal/wide60/cancel/hpc_lognormal/wide60_rm/hpc_rm but not for wide1000/illcond (and _rm wide1000/illcond): wide1000=(None, 9) illcond=(None, 0) wide1000_rm=(None, 12) illcond_rm=(None, 0)
+[PASS] K-block B=1 (16 results): all 256 outputs RN-even exact and cap-safe: bad=[]
+  info: K-block B=2 exact outputs = 138/256 (passes=64)
+  s=16 lossy variants (group_sorted / group_global): lossy outputs / over / bnd_over / max bnd/tol
+    normal         global D=12: lossy=16/16 over=0/16 bnd_over=0/16 max bnd/tol=0.02906
+    normal         global D=16: lossy=16/16 over=0/16 bnd_over=0/16 max bnd/tol=0.1331
+    normal         sorted D=12: lossy=16/16 over=0/16 bnd_over=0/16 max bnd/tol=0.02906
+    normal         sorted D=16: lossy=16/16 over=0/16 bnd_over=0/16 max bnd/tol=0.1331
+    wide60_rm      global D=12: lossy=16/16 over=0/16 bnd_over=0/16 max bnd/tol=0.01562
+    wide60_rm      global D=16: lossy=16/16 over=0/16 bnd_over=0/16 max bnd/tol=0.01562
+    wide60_rm      sorted D=12: lossy=16/16 over=0/16 bnd_over=0/16 max bnd/tol=0.01562
+    wide60_rm      sorted D=16: lossy=16/16 over=0/16 bnd_over=0/16 max bnd/tol=0.01562
+    wide1000_rm    global D=12: lossy=16/16 over=0/16 bnd_over=0/16 max bnd/tol=0.01562
+    wide1000_rm    global D=16: lossy=16/16 over=0/16 bnd_over=0/16 max bnd/tol=0.07498
+    wide1000_rm    sorted D=12: lossy=16/16 over=0/16 bnd_over=0/16 max bnd/tol=0.02793
+    wide1000_rm    sorted D=16: lossy=16/16 over=0/16 bnd_over=0/16 max bnd/tol=0.8497
+    hpc_rm         global D=12: lossy=16/16 over=0/16 bnd_over=0/16 max bnd/tol=0.01563
+    hpc_rm         global D=16: lossy=16/16 over=0/16 bnd_over=0/16 max bnd/tol=0.1405
+    hpc_rm         sorted D=12: lossy=16/16 over=0/16 bnd_over=0/16 max bnd/tol=0.02908
+    hpc_rm         sorted D=16: lossy=16/16 over=0/16 bnd_over=0/16 max bnd/tol=0.4722
+[PASS] s=16 lossy variants: real lost bits on normal/wide1000_rm/hpc_rm (D>=12) but NOT on power-of-two default wide60/wide1000/hpc/illcond; certificate still certifies every run: 16 cfg rows with loss/lossy-cert; normal lossy at D=[12, 16]; power-of-two default cases lossy rows=[]
+
+--- 5. Delta=1 grouping: exact per-element products (error only final RN-even) ---
+[PASS] Delta=1 t4 extended: 20 method results x outputs match independent reference exactly (err/tol/bound/cap_ok/pairs/passes/cost/group stats): 20 results, 320 outputs
+[PASS] Delta=1 (global+sorted, 10 cases, K=128): all 320 outputs RN-even exact: bad=[]
+  Delta=1: case            passes(global/sorted)  pairs(max)  err/tol(max)
+    normal          1159/ 1107           126        0.0047
+    wide60             4/    4             4        5.96e-08
+    wide1000        2038/ 1918           128        0.000244
+    cancel             2/    2             2        0
+    hpc_lognormal   1828/ 1684           128        0.0039
+    illcond            2/    2             2        0
+    wide60_rm          4/    4             4        0.000311
+    wide1000_rm     2047/ 1919           128        0.00634
+    hpc_rm          1811/ 1631           128        0.00614
+    illcond_rm         2/    2             2        0.00483
+[PASS] Delta=1 K=8 brute-force (default 6): 12 method results x outputs match independent reference exactly (err/tol/bound/cap_ok/pairs/passes/cost/group stats): 12 results, 192 outputs
+[PASS] Delta=1 K=16 brute-force (default 6): 12 method results x outputs match independent reference exactly (err/tol/bound/cap_ok/pairs/passes/cost/group stats): 12 results, 192 outputs
+[PASS] Delta=1 vs brute-force exact per-element sum for K=8 and K=16: all 384 outputs RN-even exact
+
+--- 6. CRT capacity (independent 2|C|<P per pair/block) ---
+[PASS] CRT capacity: no cap_bad in default+extended+Delta=1 sweeps (644 results, 10304 outputs): 0 cap_bad; []
+[PASS] lossless configs (grouping s(Delta), B=1, baseline s=49) have no cap_bad: 0 bad; []
+[PASS] Lead cap_ok == independent 2|C|<P check for every output in all audited sweeps
+
+--- 7. CSV/log consistency vs clean rerun and vs independent recomputation ---
+[PASS] clean rerun of simulator exits 0 (default + extended tile 4): rc=0,0; stderr=
+[PASS] committed docs/fp64_results CSV/log files are byte-identical to a clean rerun (default 6 cases + extended 10 cases): all 6 files identical
+[PASS] default sweep CSV: 234 rows match independent recomputation (all aggregate columns) and expected row count 234: bad=0 rows=234 expected=234; []
+[PASS] default outputs CSV: 3744 rows match independent err/tol/bound/cap_ok; no certified row under-bounds (bound<=tol but bound<actual); expected 3744 rows: bad=0 rows=3744 expected=3744; rejected rows with bound<actual (RN(T) allowance shortfall)=0; []
+[PASS] extended sweep CSV: 390 rows match independent recomputation (all aggregate columns) and expected row count 390: bad=0 rows=390 expected=390; []
+[PASS] extended outputs CSV: 6240 rows match independent err/tol/bound/cap_ok; no certified row under-bounds (bound<=tol but bound<actual); expected 6240 rows: bad=0 rows=6240 expected=6240; rejected rows with bound<actual (RN(T) allowance shortfall)=7; []
+
+--- 8. adversarial matrices (own constructions, M=N=2/4, K=128/256/32/8) ---
