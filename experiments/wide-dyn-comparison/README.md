@@ -48,7 +48,7 @@ python3 sw/fp64/fp64_wide_dyn_round2.py --tile 2 --outdir /tmp/round2_tile2
 ```
 
 `round2_sweep.csv` / `round2_outputs.csv` 可用默认命令逐字节复现（CSV 为 LF）。
-完整验证命令与 PASS/FAIL 表见主报告 §6 与 `docs/fp64_wide_dyn_verify_section.md`。
+完整验证命令与 PASS/FAIL 表见主报告 §6 与 `docs/fp64_wide_dyn_verify_section.md`。最终验证计数（`round2_verify.log`）：round-2 **87 PASS / 1 FAIL**（唯一 FAIL 为 7 个已拒绝输出的严格 bound≥actual 差 ≤7.2e-17，见上“已知限制”）；extra（hw 模型 T_lb/U_pair/W=160 窗口 + 自适应模块函数）**13 PASS / 0 FAIL**；自适应 CSV 审计 **10 PASS / 0 FAIL**。
 
 ## 关键结果（M=N=4，K=128；tol=γ_K·Σ|a_k b_k|；cost=tile passes × s/16）
 

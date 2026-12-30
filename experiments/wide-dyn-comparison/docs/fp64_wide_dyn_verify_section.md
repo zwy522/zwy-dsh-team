@@ -1,6 +1,6 @@
 # Independent verification: wide-dynamic-range FP64 round-2 study
 
-Verification artifact: `sw/fp64/wide_dyn_verify.py` (2,5xx lines) and its full log
+Verification artifact: `sw/fp64/wide_dyn_verify.py` (~3,200 lines) and its full log
 `docs/fp64_results/round2_verify.log`. Verification was performed by an independent
 teammate from the locked specification, without editing the round-2 simulator. Only
 this section, the verifier and the log are in the verifier's write scope.
@@ -156,7 +156,7 @@ and spans. Adversarial matrices, seeds and K values are generated independently.
 * Baseline: 1 pass, 1 pair/output. K-block: ceil(K/B) passes, per-output pairs =
   passes. Grouping: tile passes = |union over outputs of nonempty (g,h) pair keys|
   = simulator `passes`; per-output pairs = number of that output's pair keys.
-  Verified for all 1,100+ grouping results; cost = passes·s/16. Examples: wide1000
+  Verified for all 1,956 grouping results (and baseline 564 / K-block 386 results); cost = passes·s/16. Examples: wide1000
   sorted Δ=16 s=16 → 1,251 tile passes, per-output pairs 128/124.7/… (min/mean/max
   in log); wide1000 Δ=1 sorted → tile passes > K (see log); adversarial 4×4 K=32
   case has tile passes strictly greater than the max per-output pair count.
@@ -250,7 +250,7 @@ checked are printed in the log.
   reproduces the adaptive bound, matches `eval_grouping`, and `bound ≥ actual`
   for all 640 outputs; tile passes = |union of kept pair keys| and cost =
   passes·s/16; accepted configs have no over-tol output. Coarse-to-fine
-  (Δ0=64, s=16, global) on the adversarial cases accepted every case (with
+  (Δ0=64, s=16, global) on 14 adversarial cases accepted every case (with
   K-block-B=1 fallback where needed), final `bound ≥ actual`, final passes =
   union of kept pairs and level pass sums correct.
 * **Adaptive CSV audit — final 18:36 regenerated tables** (`docs/fp64_results/round2_adaptive*.csv` 18:37 regeneration,
@@ -364,15 +364,25 @@ checked are printed in the log.
 | Seed sensitivity (5 seeds) | PASS (every seed: grouping s(Δ) exact/cert-tight, s=16 lossy certifies, baseline s=16/s=49 and B=4 fail wide1000/illcond) |
 | Alternate K (16/256) | PASS (s(Δ)/Δ=1/B=1 exact; at K=16 s=16 lossy fails 2 rows but is flagged, no false-safe) |
 | Adversarial matrices (18 cases) | PASS (exact recompute, sound, s(Δ)/Δ=1/B=1 exact, designed baseline failures) |
-| hw-model T_lb bracket / U_pair / W_acc=160 | PASS (extra checks; see log) |
+| hw-model T_lb bracket / U_pair / W_acc=160 (hw hash e9509b0c) | PASS (extra checks; 13 extra PASS total) |
 | Adaptive pruned grouping + coarse-to-fine (module functions) | PASS (extra checks at final hash; 40 configs, 23,159 pairs, 640 outputs, 14 adversarial coarse-to-fine) |
 | Adaptive main/coarse/adversarial/seed CSVs (18:37 regenerated, hash 2f826979) | PASS (10 audit checks; 0 false-safe; seeds 900 rows/857 accepted, 0 bound_sound False; samples recomputed with fresh cache) |
 | Adaptive seeds cache bug / outputs completeness (18:29 snapshot) | **FAIL in old snapshot; FIXED and re-audited PASS** (see §4; superseded 18:36 tables) |
 
-Verifier final counters (from `docs/fp64_results/round2_verify.log`):
+Verifier final counters (from `docs/fp64_results/round2_verify.log`, 37.4 KB,
+written 18:43; simulator hash `081690d0`, git HEAD `feb2817`; run 4m54s):
 
 ```
-PASS/FAIL: see log summary ("=== round-2 verification summary: ...
-PASS / ... FAIL ===" and "=== extra verification summary: ... ===")
-audited cap-ok outputs: see log (38,768)
+=== round-2 verification summary: 87 PASS / 1 FAIL ===
+audited outputs: 38768; datasets: sweep-default, sweep-extended, Delta=1 t4 extended,
+  adversarial, sweep-default t2, seed=1/2/3/20261229/20261231, K=16, K=256
+=== extra verification summary: 13 PASS / 0 FAIL ===   (hw model e9509b0c + adaptive 2f826979)
+=== adaptive CSV audit summary: 10 PASS / 0 FAIL ===   (appended; adaptive 2f826979, 18:37 tables)
 ```
+
+The single FAIL in the main run is the strict `bound ≥ actual` check on the 7
+already-rejected illcond_rm / K-block B=2 / s=16 outputs of §3.2 (≤7.2e-17
+relative, bound/tol≈7e145; 0 certified-safe violations). Everything else in the
+main run, the 13 hw/adaptive function checks and the 10 adaptive CSV-audit checks
+passes. The log is reproducible with the two commands above (`--round2 --extra`
+then `--adaptive-csv >>`).
